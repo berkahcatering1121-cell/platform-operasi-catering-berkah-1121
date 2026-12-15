@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '@/auth/AuthProvider'
 import { useT } from '@/lib/i18n'
 import LanguageToggle from '@/components/LanguageToggle'
@@ -58,13 +59,17 @@ export default function Login() {
     <div className="fixed inset-0 flex animate-fadeIn bg-app-bg">
       {/* ---------- Left: form panel ---------- */}
       <div className="relative flex w-full flex-col justify-center overflow-y-auto px-6 py-16 sm:px-10 md:w-[46%] md:px-14 lg:px-20">
-        {/* Brand, top-left */}
-        <div className="absolute left-6 top-6 flex items-center gap-2.5 sm:left-10 md:left-14 lg:left-20">
+        {/* Brand, top-left - clickable, back to the storefront home */}
+        <Link
+          to="/toko"
+          aria-label="Kembali ke halaman utama"
+          className="absolute left-6 top-6 flex items-center gap-2.5 rounded-field transition hover:opacity-80 sm:left-10 md:left-14 lg:left-20"
+        >
           <img src="/assets/app-icon.png" alt="" width={42} height={42} className="flex-none" />
           <div className="text-[16px] font-extrabold tracking-tight text-ink">
             Catering Berkah <span className="text-gold-text">1121</span>
           </div>
-        </div>
+        </Link>
         {/* Language toggle (mobile/tablet; desktop shows it on the right panel) */}
         <div className="absolute right-5 top-6 w-[104px] md:hidden">
           <LanguageToggle />
