@@ -8,11 +8,11 @@ export default {
       },
       colors: {
         brand: {
-          DEFAULT: '#16603F',
-          green: '#16603F',
-          dark: '#14432E',
-          sidebar: '#10362A',
-          deep: '#0C2A20',
+          DEFAULT: '#6F4A2A',
+          green: '#6F4A2A',
+          dark: '#563A20',
+          sidebar: '#3A2416',
+          deep: '#2A1810',
         },
         gold: {
           DEFAULT: '#C9A93B',
@@ -40,11 +40,11 @@ export default {
         },
         side: {
           active: '#F1E4C0',
-          inactive: '#9FB3A6',
+          inactive: '#B3A48C',
         },
         // Input convention
         manual: { DEFAULT: '#2A62C9', text: '#2A62C9', bg: '#F8FAFF', border: '#C9D9F4' },
-        master: { DEFAULT: '#1F7A4D', text: '#1F7A4D', bg: '#F4FBF7', border: '#BEE3CE' },
+        master: { DEFAULT: '#6F4A2A', text: '#6F4A2A', bg: '#F5EEE2', border: '#E3D3BB' },
         auto: { text: '#241C15', bg: '#F2EFEA', border: '#E4DDD2' },
         // Status
         ok: { text: '#6F4A2A', bg: '#F3ECE1', border: '#E5D5BE' },

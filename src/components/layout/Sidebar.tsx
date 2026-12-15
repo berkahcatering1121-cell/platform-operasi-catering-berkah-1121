@@ -187,7 +187,7 @@ export default function Sidebar({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   className={`transition-transform duration-200 ${isOpen ? 'rotate-90' : ''}`}
-                  style={{ color: '#6B8578' }}
+                  style={{ color: '#917F67' }}
                 >
                   <path d="m9 6 6 6-6 6" />
                 </svg>
