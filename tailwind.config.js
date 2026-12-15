@@ -83,6 +83,10 @@ export default {
           '0%': { transform: 'translateY(100%)' },
           '100%': { transform: 'translateY(0)' },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         cbRing: 'cbRing 2s ease-in-out infinite',
@@ -91,6 +95,7 @@ export default {
         cbFadeUp: 'cbFadeUp 0.7s ease-out both',
         fadeIn: 'fadeIn 0.2s ease',
         sheetUp: 'sheetUp 0.25s ease',
+        marquee: 'marquee 32s linear infinite',
       },
     },
   },

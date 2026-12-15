@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { formatRupiah } from '@/lib/format'
 import { usePublicCatalog, type PublicMenuItem } from '@/features/storefront/api'
 import { useCart } from '@/features/storefront/CartContext'
+import Marquee from './Marquee'
 
 function MenuImage({ item }: { item: PublicMenuItem }) {
   if (item.image_url) {
@@ -93,6 +94,9 @@ export default function Produk() {
           </div>
         </div>
       </section>
+
+      {/* Pita tulisan berjalan */}
+      <Marquee />
 
       {/* Menu */}
       <section id="menu" className="mx-auto w-full max-w-content px-5 py-12 md:px-8">
