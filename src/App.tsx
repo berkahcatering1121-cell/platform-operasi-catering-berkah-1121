@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from '@/auth/AuthProvider'
 import Splash from '@/components/Splash'
 import Login from '@/pages/Login'
@@ -29,32 +29,29 @@ import BankReconciliation from '@/pages/BankReconciliation'
 import PnL from '@/pages/PnL'
 import Pengguna from '@/pages/Pengguna'
 
-/** Login gate at /masuk (staff: ID+password, customer: Google). */
+/** Login gate at /login (staff: ID+password, customer: Google). */
 function MasukGate() {
-  const { loading, session, isCustomer } = useAuth()
+  const { loading, session, isCustomer, profile, profileFailed, landingPath } = useAuth()
   if (loading) return <Splash leaving={false} />
-  if (session && isCustomer) return <Navigate to="/toko" replace />
-  if (session) return <Navigate to="/" replace /> // staff (or still resolving) -> internal
-  return <Login />
+  if (!session) return <Login />
+  if (isCustomer) return <Navigate to="/" replace /> // customer -> storefront home
+  if (profile) return <Navigate to={landingPath ?? '/'} replace /> // staff -> internal landing
+  if (profileFailed) return <Navigate to="/" replace />
+  return <Splash leaving={false} /> // staff profile still resolving
 }
 
 /** The authenticated internal app (everything that is not the public storefront). */
 function InternalApp() {
   const { loading, session, profile, isCustomer, landingPath, profileFailed, signOut } = useAuth()
-  const location = useLocation()
 
   if (loading) return <Splash leaving={false} />
 
-  // Not logged in: bare "/" sends visitors to the public shop; any other
-  // internal path shows the login.
-  if (!session) {
-    if (location.pathname === '/') return <Navigate to="/toko" replace />
-    return <Login />
-  }
+  // Not logged in on an internal path: show the login.
+  if (!session) return <Login />
 
   // Customer (signed in with Google, no staff profile): never enters the
-  // internal app - send them to the storefront.
-  if (isCustomer) return <Navigate to="/toko" replace />
+  // internal app - send them to the storefront home.
+  if (isCustomer) return <Navigate to="/" replace />
 
   // Logged in but the profile is still loading - hold on the splash so we never
   // flash the "no module" screen before we actually know the user's permissions.
@@ -150,23 +147,23 @@ export default function App() {
 
   return (
     <Routes>
-      {/* Public customer-facing storefront (no login required) */}
+      {/* Public customer-facing storefront at root (no login required) */}
       <Route
-        path="/toko"
         element={
           <CartProvider>
             <PublicLayout />
           </CartProvider>
         }
       >
-        <Route index element={<Produk />} />
-        <Route path="pesan" element={<Pesan />} />
-        <Route path="ketentuan" element={<Terms />} />
-        <Route path="privasi" element={<Privasi />} />
+        <Route path="/" element={<Produk />} />
+        <Route path="/menu" element={<Produk />} />
+        <Route path="/pesan" element={<Pesan />} />
+        <Route path="/ketentuan" element={<Terms />} />
+        <Route path="/privasi" element={<Privasi />} />
       </Route>
 
-      {/* Staff login */}
-      <Route path="/masuk" element={<MasukGate />} />
+      {/* Login (staff + customer) */}
+      <Route path="/login" element={<MasukGate />} />
 
       {/* Internal app (handles its own auth) */}
       <Route path="/*" element={<InternalApp />} />

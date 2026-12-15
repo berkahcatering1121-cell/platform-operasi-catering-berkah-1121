@@ -122,7 +122,7 @@ export default function Pesan() {
             </svg>
             {googleBusy ? 'Mengalihkan…' : 'Lanjutkan dengan Google'}
           </button>
-          <Link to="/toko" className="mt-3 inline-block text-[12.5px] font-semibold text-ink-muted underline hover:text-brand">
+          <Link to="/" className="mt-3 inline-block text-[12.5px] font-semibold text-ink-muted underline hover:text-brand">
             Kembali ke menu
           </Link>
           <p className="mt-4 text-[11px] text-ink-faint">Staf? Gunakan menu Login di atas (ID &amp; password).</p>
@@ -152,7 +152,7 @@ export default function Pesan() {
             >
               Hubungi via WhatsApp
             </a>
-            <Link to="/toko" className="flex h-11 items-center justify-center rounded-pill border border-app-border bg-app-card text-[14px] font-bold text-ink-body transition hover:bg-app-panel">
+            <Link to="/" className="flex h-11 items-center justify-center rounded-pill border border-app-border bg-app-card text-[14px] font-bold text-ink-body transition hover:bg-app-panel">
               Kembali ke Menu
             </Link>
           </div>
@@ -169,7 +169,7 @@ export default function Pesan() {
           <img src="/assets/app-icon.png" alt="" width={52} height={52} className="mx-auto opacity-30" />
           <h1 className="mt-4 text-[18px] font-extrabold text-ink">Keranjang masih kosong</h1>
           <p className="mt-1.5 text-[13px] text-ink-muted">Pilih menu dulu untuk mulai memesan.</p>
-          <Link to="/toko" className="mt-6 inline-flex h-11 items-center rounded-pill bg-brand px-6 text-[14px] font-extrabold text-white transition hover:bg-brand-dark">
+          <Link to="/" className="mt-6 inline-flex h-11 items-center rounded-pill bg-brand px-6 text-[14px] font-extrabold text-white transition hover:bg-brand-dark">
             Lihat Menu
           </Link>
         </div>
@@ -299,8 +299,8 @@ export default function Pesan() {
             </button>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-ink-faint">
               Dengan mengirim, Anda menyetujui{' '}
-              <Link to="/toko/ketentuan" className="underline hover:text-brand">Ketentuan</Link> &{' '}
-              <Link to="/toko/privasi" className="underline hover:text-brand">Privasi</Link>.
+              <Link to="/ketentuan" className="underline hover:text-brand">Ketentuan</Link> &{' '}
+              <Link to="/privasi" className="underline hover:text-brand">Privasi</Link>.
             </p>
           </div>
         </div>

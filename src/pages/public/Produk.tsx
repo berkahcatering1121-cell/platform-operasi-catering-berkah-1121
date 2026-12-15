@@ -121,7 +121,7 @@ export default function Produk() {
               <a href="#menu" className="flex h-12 items-center rounded-pill bg-gold px-7 text-[15px] font-extrabold text-brand-deep transition hover:bg-gold-hover">
                 Lihat Menu
               </a>
-              <Link to="/toko/pesan" className="flex h-12 items-center rounded-pill border border-white/20 bg-white/5 px-7 text-[15px] font-bold text-white transition hover:bg-white/10">
+              <Link to="/pesan" className="flex h-12 items-center rounded-pill border border-white/20 bg-white/5 px-7 text-[15px] font-bold text-white transition hover:bg-white/10">
                 Pesan Sekarang
               </Link>
             </div>
@@ -193,7 +193,7 @@ export default function Produk() {
               {count} item di keranjang
             </div>
             <Link
-              to="/toko/pesan"
+              to="/pesan"
               className="flex h-11 items-center gap-2 rounded-pill bg-brand px-6 text-[14px] font-extrabold text-white transition hover:bg-brand-dark"
             >
               Lanjut ke Pesanan

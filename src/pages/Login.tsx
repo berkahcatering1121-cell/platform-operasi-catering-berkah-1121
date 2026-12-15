@@ -61,7 +61,7 @@ export default function Login() {
       <div className="relative flex w-full flex-col justify-center overflow-y-auto px-6 py-16 sm:px-10 md:w-[46%] md:px-14 lg:px-20">
         {/* Brand, top-left - clickable, back to the storefront home */}
         <Link
-          to="/toko"
+          to="/"
           aria-label="Kembali ke halaman utama"
           className="absolute left-6 top-6 flex items-center gap-3 rounded-field transition hover:opacity-80 sm:left-10 md:left-14 lg:left-20"
         >

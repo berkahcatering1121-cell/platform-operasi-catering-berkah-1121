@@ -59,7 +59,7 @@ const GUIDE: Record<ModuleKey, Guide> = {
   pesanan: {
     key: 'pesanan',
     fungsi:
-      'Menampung pesanan yang masuk dari halaman pemesanan pelanggan (situs publik /toko). Berisi data pemesan, menu yang dipesan, metode pembayaran, dan bukti transfer.',
+      'Menampung pesanan yang masuk dari halaman pemesanan pelanggan (situs publik). Berisi data pemesan, menu yang dipesan, metode pembayaran, dan bukti transfer.',
     cara: [
       'Pesanan baru muncul berstatus “Baru”. Klik nomor HP untuk menghubungi pelanggan via WhatsApp.',
       'Ubah status (Baru → Dikonfirmasi → Diproses → Selesai, atau Batal) mengikuti progres pesanan.',

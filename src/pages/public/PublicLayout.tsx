@@ -17,17 +17,17 @@ function displayName(user: { email?: string; user_metadata?: Record<string, unkn
 }
 
 const NAV = [
-  { to: '/toko', label: 'Produk', end: true },
-  { to: '/toko/pesan', label: 'Pesan' },
-  { to: '/toko/ketentuan', label: 'Ketentuan' },
-  { to: '/toko/privasi', label: 'Privasi' },
+  { to: '/menu', label: 'Menu', end: false },
+  { to: '/pesan', label: 'Pesan', end: false },
+  { to: '/ketentuan', label: 'Ketentuan', end: false },
+  { to: '/privasi', label: 'Privasi', end: false },
 ]
 
 function CartButton({ onClick }: { onClick?: () => void }) {
   const { count } = useCart()
   return (
     <Link
-      to="/toko/pesan"
+      to="/pesan"
       onClick={onClick}
       className="relative flex h-11 items-center gap-2 rounded-pill border border-app-border bg-app-card px-4 text-[14px] font-bold text-ink-body transition hover:bg-app-panel"
     >
@@ -48,15 +48,16 @@ function CartButton({ onClick }: { onClick?: () => void }) {
 export default function PublicLayout() {
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
-  const { session, profile, isCustomer, signOut } = useAuth()
+  const { session, profile, isCustomer, landingPath, signOut } = useAuth()
   const name = displayName(session?.user)
+  const dashHref = landingPath ?? '/dashboard'
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg font-sans">
       {/* ---------- Top nav (cream) ---------- */}
       <header className="sticky top-0 z-40 border-b border-app-border bg-app-bg">
         <div className="mx-auto flex h-[72px] w-full max-w-content items-center justify-between px-5 md:h-[104px] md:px-8">
-          <Link to="/toko" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <img src="/assets/app-icon.png" alt="" width={48} height={48} className="flex-none md:h-[54px] md:w-[54px]" />
             <span className="whitespace-nowrap font-brand text-[21px] font-semibold leading-none tracking-[-0.01em] text-ink md:text-[25px]">
               Catering Berkah <span className="text-gold-text">1121</span>
@@ -87,7 +88,7 @@ export default function PublicLayout() {
               <div className="hidden items-center gap-2 sm:flex">
                 {profile && (
                   <Link
-                    to="/"
+                    to={dashHref}
                     className="flex h-11 items-center rounded-pill border border-app-border bg-app-card px-4 text-[14px] font-bold text-ink-body transition hover:bg-app-panel"
                   >
                     Dashboard
@@ -105,7 +106,7 @@ export default function PublicLayout() {
               </div>
             ) : (
               <Link
-                to="/masuk"
+                to="/login"
                 className="hidden h-11 items-center rounded-pill bg-brand px-6 text-[14px] font-extrabold text-white transition hover:bg-brand-dark sm:flex"
               >
                 Login
@@ -148,7 +149,7 @@ export default function PublicLayout() {
                   <button
                     onClick={() => {
                       setOpen(false)
-                      navigate('/')
+                      navigate(dashHref)
                     }}
                     className="block w-full rounded-field px-3 py-2.5 text-left text-[14px] font-semibold text-ink-body"
                   >
@@ -169,7 +170,7 @@ export default function PublicLayout() {
               <button
                 onClick={() => {
                   setOpen(false)
-                  navigate('/masuk')
+                  navigate('/login')
                 }}
                 className="mt-1 block w-full rounded-field bg-brand px-3 py-2.5 text-left text-[14px] font-extrabold text-white"
               >
@@ -220,7 +221,7 @@ export default function PublicLayout() {
                   >
                     WhatsApp
                   </a>
-                  <Link to="/masuk" className="text-[13px] font-medium text-ink-body hover:text-brand">
+                  <Link to="/login" className="text-[13px] font-medium text-ink-body hover:text-brand">
                     Login
                   </Link>
                 </div>
