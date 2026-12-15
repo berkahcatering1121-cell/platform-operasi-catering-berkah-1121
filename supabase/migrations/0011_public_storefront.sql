@@ -29,7 +29,6 @@ select
   mi.name,
   mi.description,
   mi.sell_price,
-  mi.image_url,
   mi.sort,
   coalesce(ing.hpp, 0)             as hpp,
   coalesce(ing.ingredient_count,0) as ingredient_count,
@@ -44,7 +43,10 @@ select
     when (mi.sell_price - coalesce(ing.hpp,0)) / mi.sell_price >= 0.50 then 'green'
     when (mi.sell_price - coalesce(ing.hpp,0)) / mi.sell_price >= 0.35 then 'amber'
     else 'red'
-  end as margin_health
+  end as margin_health,
+  -- Kolom baru ditaruh DI AKHIR agar "create or replace view" tidak error
+  -- (Postgres melarang menyisipkan/menamai ulang kolom view di tengah).
+  mi.image_url
 from public.menu_items mi
 join public.menu_categories mc on mc.id = mi.category_id
 left join lateral (
