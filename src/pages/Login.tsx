@@ -131,7 +131,7 @@ export default function Login() {
           </form>
 
           <p className="mt-10 text-[11.5px] leading-relaxed text-ink-faint">
-            {t('Platform Operasi')} · {t('Akses khusus staf.')}
+            {t('Platform Operasi')}
           </p>
         </div>
       </div>
