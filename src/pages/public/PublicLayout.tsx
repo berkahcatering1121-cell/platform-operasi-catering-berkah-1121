@@ -29,7 +29,7 @@ function CartButton({ onClick }: { onClick?: () => void }) {
     <Link
       to="/toko/pesan"
       onClick={onClick}
-      className="relative flex h-11 items-center gap-2 rounded-pill border border-white/15 bg-white/5 px-4 text-[14px] font-bold text-white transition hover:bg-white/10"
+      className="relative flex h-11 items-center gap-2 rounded-pill border border-app-border bg-app-card px-4 text-[14px] font-bold text-ink-body transition hover:bg-app-panel"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
@@ -53,16 +53,13 @@ export default function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg font-sans">
-      {/* ---------- Top nav (espresso) ---------- */}
-      <header
-        className="sticky top-0 z-40 border-b border-white/10"
-        style={{ background: 'linear-gradient(180deg,#2E1D10,#241509)' }}
-      >
+      {/* ---------- Top nav (cream) ---------- */}
+      <header className="sticky top-0 z-40 border-b border-app-border bg-app-bg">
         <div className="mx-auto flex h-[72px] w-full max-w-content items-center justify-between px-5 md:h-[104px] md:px-8">
           <Link to="/toko" className="flex items-center gap-3">
-            <img src="/assets/app-icon-white.png" alt="" width={48} height={48} className="flex-none md:h-[54px] md:w-[54px]" />
-            <span className="whitespace-nowrap font-brand text-[21px] font-semibold leading-none tracking-[-0.01em] text-white md:text-[25px]">
-              Catering Berkah <span className="text-gold">1121</span>
+            <img src="/assets/app-icon.png" alt="" width={48} height={48} className="flex-none md:h-[54px] md:w-[54px]" />
+            <span className="whitespace-nowrap font-brand text-[21px] font-semibold leading-none tracking-[-0.01em] text-ink md:text-[25px]">
+              Catering Berkah <span className="text-gold-text">1121</span>
             </span>
           </Link>
 
@@ -75,7 +72,7 @@ export default function PublicLayout() {
                 end={n.end}
                 className={({ isActive }) =>
                   `rounded-pill px-4 py-2 text-[15px] font-semibold transition ${
-                    isActive ? 'text-gold-pale' : 'text-white/70 hover:text-white'
+                    isActive ? 'text-gold-text' : 'text-ink-muted hover:text-ink'
                   }`
                 }
               >
@@ -91,17 +88,17 @@ export default function PublicLayout() {
                 {profile && (
                   <Link
                     to="/"
-                    className="flex h-11 items-center rounded-pill border border-white/15 bg-white/5 px-4 text-[14px] font-bold text-white transition hover:bg-white/10"
+                    className="flex h-11 items-center rounded-pill border border-app-border bg-app-card px-4 text-[14px] font-bold text-ink-body transition hover:bg-app-panel"
                   >
                     Dashboard
                   </Link>
                 )}
                 {isCustomer && (
-                  <span className="max-w-[140px] truncate text-[14px] font-semibold text-white/80">Hai, {name}</span>
+                  <span className="max-w-[140px] truncate text-[14px] font-semibold text-ink-muted">Hai, {name}</span>
                 )}
                 <button
                   onClick={() => void signOut()}
-                  className="flex h-11 items-center rounded-pill bg-gold px-5 text-[14px] font-extrabold text-brand-deep transition hover:bg-gold-hover"
+                  className="flex h-11 items-center rounded-pill bg-brand px-5 text-[14px] font-extrabold text-white transition hover:bg-brand-dark"
                 >
                   Keluar
                 </button>
@@ -109,7 +106,7 @@ export default function PublicLayout() {
             ) : (
               <Link
                 to="/masuk"
-                className="hidden h-11 items-center rounded-pill bg-gold px-6 text-[14px] font-extrabold text-brand-deep transition hover:bg-gold-hover sm:flex"
+                className="hidden h-11 items-center rounded-pill bg-brand px-6 text-[14px] font-extrabold text-white transition hover:bg-brand-dark sm:flex"
               >
                 Login
               </Link>
@@ -118,7 +115,7 @@ export default function PublicLayout() {
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label="Menu"
-              className="flex h-11 w-11 items-center justify-center rounded-pill border border-white/15 bg-white/5 text-white md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-pill border border-app-border bg-app-card text-ink md:hidden"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 {open ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
@@ -129,7 +126,7 @@ export default function PublicLayout() {
 
         {/* mobile dropdown */}
         {open && (
-          <div className="border-t border-white/10 px-5 py-2 md:hidden" style={{ background: '#241509' }}>
+          <div className="border-t border-app-border bg-app-card px-5 py-2 md:hidden">
             {NAV.map((n) => (
               <NavLink
                 key={n.to}
@@ -138,7 +135,7 @@ export default function PublicLayout() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `block rounded-field px-3 py-2.5 text-[14px] font-semibold ${
-                    isActive ? 'text-gold-pale' : 'text-white/80'
+                    isActive ? 'text-gold-text' : 'text-ink-body'
                   }`
                 }
               >
@@ -153,7 +150,7 @@ export default function PublicLayout() {
                       setOpen(false)
                       navigate('/')
                     }}
-                    className="block w-full rounded-field px-3 py-2.5 text-left text-[14px] font-semibold text-white/80"
+                    className="block w-full rounded-field px-3 py-2.5 text-left text-[14px] font-semibold text-ink-body"
                   >
                     Dashboard
                   </button>
@@ -163,7 +160,7 @@ export default function PublicLayout() {
                     setOpen(false)
                     void signOut()
                   }}
-                  className="mt-1 block w-full rounded-field bg-gold px-3 py-2.5 text-left text-[14px] font-extrabold text-brand-deep"
+                  className="mt-1 block w-full rounded-field bg-brand px-3 py-2.5 text-left text-[14px] font-extrabold text-white"
                 >
                   Keluar{isCustomer && name ? ` (${name})` : ''}
                 </button>
@@ -174,7 +171,7 @@ export default function PublicLayout() {
                   setOpen(false)
                   navigate('/masuk')
                 }}
-                className="mt-1 block w-full rounded-field bg-gold px-3 py-2.5 text-left text-[14px] font-extrabold text-brand-deep"
+                className="mt-1 block w-full rounded-field bg-brand px-3 py-2.5 text-left text-[14px] font-extrabold text-white"
               >
                 Login
               </button>
