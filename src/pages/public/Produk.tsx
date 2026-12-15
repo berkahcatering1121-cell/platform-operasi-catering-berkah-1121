@@ -103,21 +103,21 @@ export default function Produk() {
         className="relative overflow-hidden"
         style={{ background: 'radial-gradient(130% 120% at 20% 10%, #4A3120 0%, #2E1D10 55%, #241509 100%)' }}
       >
-        <div className="mx-auto w-full max-w-content px-5 py-20 md:px-8 md:py-28">
-          <div className="max-w-3xl">
+        <div className="mx-auto grid w-full max-w-content items-center gap-10 px-5 py-16 md:grid-cols-[1.05fr_0.95fr] md:gap-12 md:px-8 md:py-20">
+          {/* Kiri: narasi */}
+          <div>
             <span className="inline-block rounded-pill border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-gold-pale">
               Katering · Nasi Kotak · Prasmanan
             </span>
-            <h1 className="mt-5 font-brand text-[40px] font-semibold leading-[1.05] tracking-[-0.015em] text-white sm:text-[54px] md:text-[68px]">
+            <h1 className="mt-5 font-brand text-[36px] font-semibold leading-[1.05] tracking-[-0.015em] text-white sm:text-[44px] md:text-[54px]">
               Masakan penuh berkah,{' '}
               <span className="text-gold">untuk setiap momen berharga.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/75 md:text-[17px]">
+            <p className="mt-5 text-[15px] leading-relaxed text-white/75 md:text-[16px]">
               Dari nasi kotak harian hingga prasmanan acara besar, semua dimasak segar, halal, dan higienis oleh
-              dapur kami sendiri. Pilih menu, tentukan jumlah, lalu pesan langsung dari aplikasi. Kami siapkan dengan
-              penuh berkah dan antar tepat waktu ke acara Anda.
+              dapur kami sendiri. Pesan langsung dari aplikasi, kami antar tepat waktu ke acara Anda.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <a href="#menu" className="flex h-12 items-center rounded-pill bg-gold px-7 text-[15px] font-extrabold text-brand-deep transition hover:bg-gold-hover">
                 Lihat Menu
               </a>
@@ -125,15 +125,28 @@ export default function Produk() {
                 Pesan Sekarang
               </Link>
             </div>
+          </div>
 
-            {/* Keunggulan */}
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6">
-              {['100% Halal & Higienis', 'Harga Transparan', 'Antar Tepat Waktu', 'Dapur Sendiri'].map((h) => (
-                <div key={h} className="flex items-center gap-2 text-[13.5px] font-semibold text-white/85">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E2C77E" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
-                    <path d="m20 6-11 11-5-5" />
-                  </svg>
-                  {h}
+          {/* Kanan: kartu keunggulan (mengisi sisi kanan) */}
+          <div className="rounded-card border border-white/10 bg-white/[0.04] p-6 md:p-8">
+            <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-pale">
+              Kenapa Catering Berkah 1121?
+            </div>
+            <div className="mt-5 space-y-4">
+              {[
+                ['100% Halal & Higienis', 'Dimasak di dapur kami sendiri.'],
+                ['Harga Transparan', 'Tertera jelas, tanpa biaya tersembunyi.'],
+                ['Antar Tepat Waktu', 'Siap tepat saat acara Anda mulai.'],
+                ['Nasi Kotak & Prasmanan', 'Dari kebutuhan harian hingga acara besar.'],
+              ].map(([title, desc]) => (
+                <div key={title} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-gold/15">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E2C77E" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m20 6-11 11-5-5" /></svg>
+                  </span>
+                  <div>
+                    <div className="text-[14px] font-bold text-white">{title}</div>
+                    <div className="text-[12.5px] leading-snug text-white/60">{desc}</div>
+                  </div>
                 </div>
               ))}
             </div>
