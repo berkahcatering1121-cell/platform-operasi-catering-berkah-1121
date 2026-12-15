@@ -87,6 +87,13 @@ export const EN: Record<string, string> = {
   // ── App chrome ────────────────────────────────────────────────────────
   'Cari modul…': 'Search module…',
   'Platform Operasi': 'Operations Platform',
+  'Selamat datang': 'Welcome back',
+  'Masuk ke akun Anda': 'Sign in to your account',
+  'Masukkan ID Pengguna': 'Enter your User ID',
+  'Lupa password?': 'Forgot password?',
+  'Minta Super Admin mereset lewat Manajemen Pengguna.': 'Ask a Super Admin to reset it in User Management.',
+  'Akses khusus staf.': 'Staff access only.',
+  'Masakan penuh berkah, untuk setiap momen berharga.': 'Food made with blessing, for every meaningful moment.',
   'PLATFORM OPERASI': 'OPERATIONS PLATFORM',
   'Panduan': 'Guide',
   'Keluar': 'Log out',
