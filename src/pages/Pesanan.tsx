@@ -62,7 +62,7 @@ function OrderCard({ order }: { order: Order }) {
         <div className="text-right">
           <div className="text-[17px] font-extrabold text-brand">{formatRupiah(order.subtotal)}</div>
           <div className="text-[11.5px] font-semibold text-ink-muted">
-            {order.payment_method === 'transfer' ? 'Transfer' : 'Konfirmasi WA'}
+            {order.payment_method === 'transfer' ? 'Bayar Online' : 'Konfirmasi WA'}
           </div>
         </div>
       </div>

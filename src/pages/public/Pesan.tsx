@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatRupiah } from '@/lib/format'
-import { BUSINESS, waLink } from '@/lib/business'
+import { waLink } from '@/lib/business'
 import { useCart } from '@/features/storefront/CartContext'
 import { useSubmitOrder, type PaymentMethod } from '@/features/storefront/api'
 
@@ -30,7 +30,6 @@ export default function Pesan() {
   const [time, setTime] = useState('')
   const [note, setNote] = useState('')
   const [method, setMethod] = useState<PaymentMethod>('wa')
-  const [proof, setProof] = useState<File | null>(null)
   const [done, setDone] = useState<{ code: string } | null>(null)
   const [err, setErr] = useState<string | null>(null)
 
@@ -53,7 +52,6 @@ export default function Pesan() {
         note,
         payment_method: method,
         lines,
-        proofFile: proof,
       })
       // Compose a WhatsApp confirmation the customer can send to the admin.
       const itemLines = lines.map((l) => `• ${l.name} x${l.qty} = ${formatRupiah(l.price * l.qty)}`).join('\n')
@@ -65,7 +63,7 @@ export default function Pesan() {
         (date ? `Tanggal acara: ${date}\n` : '') +
         (time ? `Jam: ${time}\n` : '') +
         `\n${itemLines}\n\nTotal: ${formatRupiah(total)}\n` +
-        `Pembayaran: ${method === 'transfer' ? 'Transfer' : 'Konfirmasi via WhatsApp'}`
+        `Pembayaran: ${method === 'transfer' ? 'Bayar Online (link Xendit)' : 'Konfirmasi via WhatsApp'}`
       clear()
       setDone({ code: res.code })
       // Open WhatsApp in a new tab as the natural next step.
@@ -177,7 +175,7 @@ export default function Pesan() {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {([
                 { v: 'wa', t: 'Konfirmasi via WhatsApp', d: 'Pesan dulu, bayar menyusul. Admin menghubungi Anda untuk konfirmasi & total akhir.' },
-                { v: 'transfer', t: 'Transfer Bank', d: 'Bayar via transfer ke rekening kami, lalu unggah bukti transfer di bawah.' },
+                { v: 'transfer', t: 'Bayar Online', d: 'Admin mengirim link pembayaran (Xendit) via WhatsApp setelah pesanan dikonfirmasi.' },
               ] as const).map((opt) => (
                 <button
                   key={opt.v}
@@ -200,23 +198,17 @@ export default function Pesan() {
 
             {method === 'transfer' && (
               <div className="mt-4 rounded-field border border-gold-border bg-gold-tint p-4">
-                <div className="text-[12.5px] font-bold text-ink">Transfer ke:</div>
-                <div className="mt-1.5 text-[14px] font-extrabold text-ink">
-                  {BUSINESS.bank.name} · {BUSINESS.bank.account}
-                </div>
-                <div className="text-[12.5px] text-ink-body">a.n. {BUSINESS.bank.holder}</div>
-                {BUSINESS.qrisImageUrl && (
-                  <img src={BUSINESS.qrisImageUrl} alt="QRIS" className="mt-3 h-40 w-40 rounded-field border border-app-border object-contain" />
-                )}
-                <div className="mt-4">
-                  <label className="mb-1.5 block text-[12.5px] font-semibold text-ink-body">Unggah bukti transfer (opsional)</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setProof(e.target.files?.[0] ?? null)}
-                    className="block w-full text-[12.5px] text-ink-body file:mr-3 file:rounded-field file:border-0 file:bg-brand file:px-3.5 file:py-2 file:text-[12.5px] file:font-bold file:text-white hover:file:bg-brand-dark"
-                  />
-                  {proof && <div className="mt-1.5 text-[11.5px] text-ink-muted">{proof.name}</div>}
+                <div className="flex items-start gap-2.5">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A7018" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-none">
+                    <rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" />
+                  </svg>
+                  <div>
+                    <div className="text-[12.5px] font-bold text-ink">Pembayaran online (Xendit)</div>
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-ink-body">
+                      Kirim pesanan dulu. Admin akan mengirim <b>link pembayaran</b> ke WhatsApp Anda untuk membayar
+                      dengan aman (transfer bank, e-wallet, QRIS, dll).
+                    </p>
+                  </div>
                 </div>
               </div>
             )}
