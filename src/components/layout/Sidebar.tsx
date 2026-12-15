@@ -74,10 +74,10 @@ export default function Sidebar({
       {/* Brand header */}
       <div className="px-4 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
-          <img src="/assets/app-icon-white.png" alt="" width={48} height={48} className="flex-none" />
+          <img src="/assets/app-icon-white.png" alt="" width={58} height={58} className="flex-none" />
           <div className="min-w-0">
-            <div className="truncate text-[13.5px] font-extrabold leading-tight">
-              Catering Berkah 1121
+            <div className="truncate text-[15.5px] font-extrabold leading-tight">
+              Catering Berkah <span className="text-gold">1121</span>
             </div>
             <div className="mt-[3px] text-[9.5px] font-bold tracking-[0.2em] text-[#a8957c]">
               {t('PLATFORM OPERASI')}

@@ -41,8 +41,8 @@ export default function Login() {
       <div className="relative flex w-full flex-col justify-center overflow-y-auto px-6 py-16 sm:px-10 md:w-[46%] md:px-14 lg:px-20">
         {/* Brand, top-left */}
         <div className="absolute left-6 top-6 flex items-center gap-2.5 sm:left-10 md:left-14 lg:left-20">
-          <img src="/assets/logo-mark.svg" alt="" width={32} height={32} className="flex-none" />
-          <div className="text-[15px] font-extrabold tracking-tight text-ink">
+          <img src="/assets/logo-mark.svg" alt="" width={42} height={42} className="flex-none" />
+          <div className="text-[16px] font-extrabold tracking-tight text-ink">
             Catering Berkah <span className="text-gold-text">1121</span>
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function Login() {
             {t('Masakan penuh berkah, untuk setiap momen berharga.')}
           </p>
           <div className="mt-8 flex items-center gap-3">
-            <img src="/assets/app-icon-white.png" alt="" width={42} height={42} className="opacity-90" />
+            <img src="/assets/app-icon-white.png" alt="" width={48} height={48} className="opacity-90" />
             <div>
               <div className="text-[14px] font-bold text-white">Catering Berkah 1121</div>
               <div className="mt-[2px] text-[10.5px] font-bold uppercase tracking-[0.26em] text-gold/70">

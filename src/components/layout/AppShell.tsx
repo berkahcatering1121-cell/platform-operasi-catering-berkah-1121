@@ -116,7 +116,7 @@ export default function AppShell() {
                   <path d="M3 6h18M3 12h18M3 18h18" />
                 </svg>
               </button>
-              <img src="/assets/logo-mark.svg" alt="" width={32} height={32} className="flex-none" />
+              <img src="/assets/logo-mark.svg" alt="" width={42} height={42} className="flex-none" />
               <div className="min-w-0 leading-none">
                 <div className="truncate text-[15.5px] font-extrabold tracking-[-0.02em] text-ink">
                   Catering&nbsp;Berkah <span className="text-gold-text">1121</span>
