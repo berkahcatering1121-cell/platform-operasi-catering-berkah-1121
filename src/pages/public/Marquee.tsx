@@ -15,10 +15,10 @@ function Row({ ariaHidden }: { ariaHidden?: boolean }) {
     <div className="flex shrink-0 items-center" aria-hidden={ariaHidden}>
       {WORDS.map((w, i) => (
         <span key={i} className="flex items-center">
-          <span className="px-7 font-brand text-[24px] font-semibold uppercase tracking-[0.015em] text-[#F4ECDD] md:px-11 md:text-[34px]">
+          <span className="px-3 font-brand text-[21px] font-semibold uppercase tracking-[0.015em] text-[#F4ECDD] md:px-4 md:text-[29px]">
             {w}
           </span>
-          <span className="text-[26px] leading-none text-gold-light md:text-[37px]">✺</span>
+          <span className="text-[21px] leading-none text-gold-light md:text-[29px]">✺</span>
         </span>
       ))}
     </div>
