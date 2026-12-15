@@ -18,7 +18,7 @@ function Row({ ariaHidden }: { ariaHidden?: boolean }) {
           <span className="px-7 font-brand text-[24px] font-semibold uppercase tracking-[0.015em] text-[#F4ECDD] md:px-11 md:text-[34px]">
             {w}
           </span>
-          <span className="text-[22px] text-gold-light md:text-[30px]">✺</span>
+          <span className="text-[26px] leading-none text-gold-light md:text-[37px]">✺</span>
         </span>
       ))}
     </div>
