@@ -3,7 +3,6 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { MODULE_BY_KEY, NAV } from '@/lib/modules'
 import { useAuth } from '@/auth/AuthProvider'
 import { useT } from '@/lib/i18n'
-import LoopBgVideo from './LoopBgVideo'
 import LanguageToggle from '@/components/LanguageToggle'
 
 interface SidebarProps {
@@ -61,14 +60,21 @@ export default function Sidebar({
 
   return (
     <div className="relative isolate flex h-full flex-col overflow-hidden bg-brand-sidebar text-white">
-      {/* Seamless looping background video (maju terus satu arah; ujung klip
-          di-crossfade halus ke awalnya lagi agar mengalir mulus tanpa kedip).
-          Overlay gelap menjaga keterbacaan teks menu. */}
-      <div className="absolute inset-0 -z-10 overflow-hidden bg-brand-sidebar" aria-hidden>
-        <LoopBgVideo src="/assets/sidebar-bg.mp4" />
+      {/* Elegant static backdrop: espresso gradient + soft gold glow at the top
+          and a faint bowl watermark (replaces the old looping video). */}
+      <div
+        className="absolute inset-0 -z-10 overflow-hidden"
+        aria-hidden
+        style={{ background: 'linear-gradient(180deg, #3A2614 0%, #2E1D10 50%, #20120A 100%)' }}
+      >
         <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(58,36,22,0.60), rgba(42,24,16,0.82))' }}
+          className="absolute -top-20 left-1/2 h-64 w-[160%] -translate-x-1/2"
+          style={{ background: 'radial-gradient(55% 60% at 50% 0%, rgba(190,154,62,0.14), transparent 72%)' }}
+        />
+        <img
+          src="/assets/app-icon-white.png"
+          alt=""
+          className="pointer-events-none absolute -bottom-12 -left-10 w-56 opacity-[0.045]"
         />
       </div>
       {/* Brand header */}
@@ -107,7 +113,7 @@ export default function Sidebar({
         </div>
       </div>
 
-      <div className="mx-4 mb-1.5 h-px" style={{ background: 'rgba(255,255,255,0.08)' }} />
+      <div className="mx-4 mb-1.5 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(190,154,62,0.35), transparent)' }} />
 
       {/* Nav */}
       <nav
@@ -142,7 +148,7 @@ export default function Sidebar({
                       className="flex h-[30px] w-[30px] flex-none items-center justify-center rounded-[9px]"
                       style={{
                         background: isActive ? '#C9A93B' : 'rgba(255,255,255,0.06)',
-                        color: isActive ? '#3a2416' : '#b3a48c',
+                        color: isActive ? '#2e1d10' : '#b3a48c',
                       }}
                     >
                       {m.icon}
@@ -225,7 +231,7 @@ export default function Sidebar({
       <div className="border-t border-white/10 p-3">
         <div className="mb-2.5 flex items-center gap-2.5 px-1">
           <span
-            className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[12px] font-extrabold text-[#3a2416]"
+            className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[12px] font-extrabold text-[#2e1d10]"
             style={{ background: 'linear-gradient(135deg,#E2C77E,#C9A93B)' }}
           >
             {profile ? initials(profile.full_name) : '-'}

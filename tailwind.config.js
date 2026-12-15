@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Figtree"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: {
           DEFAULT: '#6F4A2A',
           green: '#6F4A2A',
-          dark: '#563A20',
-          sidebar: '#3A2416',
-          deep: '#2A1810',
+          dark: '#4F3620',
+          sidebar: '#2E1D10',
+          deep: '#20120A',
         },
         gold: {
-          DEFAULT: '#C9A93B',
+          DEFAULT: '#BE9A3E',
           light: '#E2C77E',
           pale: '#F1E4C0',
           tint: '#FAF4E4',
@@ -24,11 +24,11 @@ export default {
           hover: '#B8912C',
         },
         app: {
-          bg: '#F7F4EF',
-          card: '#FFFFFF',
-          border: '#EAE3D8',
-          panel: '#FBF9F5',
-          subtle: '#FBF9F5',
+          bg: '#EAE3D5',
+          card: '#F7F2E9',
+          border: '#DED3C1',
+          panel: '#F1EBDF',
+          subtle: '#F1EBDF',
         },
         ink: {
           DEFAULT: '#241C15',

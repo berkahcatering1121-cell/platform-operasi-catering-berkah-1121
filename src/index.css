@@ -309,7 +309,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(130% 130% at 50% 26%, #5a3a22 0%, #3a2416 52%, #22150d 100%);
+  background: radial-gradient(130% 130% at 50% 26%, #5a3a22 0%, #2e1d10 52%, #22150d 100%);
 }
 .splash--leaving {
   animation: splashOut 0.72s cubic-bezier(0.7, 0, 0.84, 0) forwards;

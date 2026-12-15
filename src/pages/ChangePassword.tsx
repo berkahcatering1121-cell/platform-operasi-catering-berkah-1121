@@ -55,7 +55,7 @@ export default function ChangePassword() {
       className="fixed inset-0 flex items-center justify-center p-4 animate-fadeIn"
       style={{
         background:
-          'linear-gradient(rgba(40,24,16,0.45), rgba(40,24,16,0.65)), url(/assets/login-bg.png) center center / cover no-repeat, #3a2416',
+          'linear-gradient(rgba(40,24,16,0.45), rgba(40,24,16,0.65)), url(/assets/login-bg.png) center center / cover no-repeat, #2e1d10',
       }}
     >
       <form

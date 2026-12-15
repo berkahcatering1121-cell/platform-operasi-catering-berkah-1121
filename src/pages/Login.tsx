@@ -41,7 +41,7 @@ export default function Login() {
       <div className="relative flex w-full flex-col justify-center overflow-y-auto px-6 py-16 sm:px-10 md:w-[46%] md:px-14 lg:px-20">
         {/* Brand, top-left */}
         <div className="absolute left-6 top-6 flex items-center gap-2.5 sm:left-10 md:left-14 lg:left-20">
-          <img src="/assets/logo-mark.svg" alt="" width={42} height={42} className="flex-none" />
+          <img src="/assets/app-icon.png" alt="" width={42} height={42} className="flex-none" />
           <div className="text-[16px] font-extrabold tracking-tight text-ink">
             Catering Berkah <span className="text-gold-text">1121</span>
           </div>
@@ -139,7 +139,7 @@ export default function Login() {
       {/* ---------- Right: brand quote panel (desktop) ---------- */}
       <div
         className="relative hidden flex-1 overflow-hidden md:flex"
-        style={{ background: 'radial-gradient(135% 120% at 28% 18%, #4A3120 0%, #3A2416 55%, #241509 100%)' }}
+        style={{ background: 'radial-gradient(135% 120% at 28% 18%, #4A3120 0%, #2E1D10 55%, #241509 100%)' }}
       >
         {/* Faint bowl watermark */}
         <img
