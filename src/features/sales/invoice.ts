@@ -5,7 +5,7 @@
 import { jsPDF } from 'jspdf'
 import autoTable, { type RowInput } from 'jspdf-autotable'
 
-const GREEN: [number, number, number] = [16, 96, 63]
+const GREEN: [number, number, number] = [111, 74, 42]
 const GOLD: [number, number, number] = [226, 199, 126]
 const INK: [number, number, number] = [40, 28, 21]
 const MUTED: [number, number, number] = [120, 110, 90]
@@ -89,7 +89,7 @@ export async function generateInvoicePdf(d: InvoiceData): Promise<void> {
   doc.setFillColor(...GREEN)
   doc.rect(0, 0, pageW, 26, 'F')
   try {
-    doc.addImage(await loadLogo('/assets/app-icon.png'), 'JPEG', M, 5, 16, 16)
+    doc.addImage(await loadLogo('/assets/app-icon-white.png'), 'JPEG', M, 5, 16, 16)
   } catch {
     /* logo optional */
   }

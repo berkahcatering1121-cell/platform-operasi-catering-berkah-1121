@@ -68,7 +68,7 @@ export default function Sidebar({
         <LoopBgVideo src="/assets/sidebar-bg.mp4" />
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(16,54,42,0.60), rgba(11,42,32,0.82))' }}
+          style={{ background: 'linear-gradient(180deg, rgba(58,36,22,0.60), rgba(42,24,16,0.82))' }}
         />
       </div>
       {/* Brand header */}
@@ -79,7 +79,7 @@ export default function Sidebar({
             <div className="truncate text-[13.5px] font-extrabold leading-tight">
               Catering Berkah 1121
             </div>
-            <div className="mt-[3px] text-[9.5px] font-bold tracking-[0.2em] text-[#86A092]">
+            <div className="mt-[3px] text-[9.5px] font-bold tracking-[0.2em] text-[#a8957c]">
               {t('PLATFORM OPERASI')}
             </div>
           </div>
@@ -90,16 +90,16 @@ export default function Sidebar({
           className="mt-3 flex items-center gap-2 rounded-field px-2.5 py-2"
           style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }}
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9FB3A6" strokeWidth="2" strokeLinecap="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b3a48c" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="7" />
             <path d="m21 21-4.3-4.3" />
           </svg>
           <input
             placeholder={t('Cari modul…')}
-            className="min-w-0 flex-1 bg-transparent text-[12px] text-white outline-none placeholder:text-[#7C948A]"
+            className="min-w-0 flex-1 bg-transparent text-[12px] text-white outline-none placeholder:text-[#8f7d65]"
           />
           <span
-            className="rounded-md px-1.5 py-0.5 text-[9px] font-bold text-[#9FB3A6]"
+            className="rounded-md px-1.5 py-0.5 text-[9px] font-bold text-[#b3a48c]"
             style={{ background: 'rgba(255,255,255,0.08)' }}
           >
             ⌘K
@@ -142,7 +142,7 @@ export default function Sidebar({
                       className="flex h-[30px] w-[30px] flex-none items-center justify-center rounded-[9px]"
                       style={{
                         background: isActive ? '#C9A93B' : 'rgba(255,255,255,0.06)',
-                        color: isActive ? '#14332A' : '#9FB3A6',
+                        color: isActive ? '#3a2416' : '#b3a48c',
                       }}
                     >
                       {m.icon}
@@ -171,7 +171,7 @@ export default function Sidebar({
                   className="flex h-[30px] w-[30px] flex-none items-center justify-center rounded-[9px]"
                   style={{
                     background: hasActiveChild ? 'rgba(201,169,59,0.16)' : 'rgba(255,255,255,0.06)',
-                    color: hasActiveChild ? '#F1E4C0' : '#9FB3A6',
+                    color: hasActiveChild ? '#F1E4C0' : '#b3a48c',
                   }}
                 >
                   {entry.icon}
@@ -225,14 +225,14 @@ export default function Sidebar({
       <div className="border-t border-white/10 p-3">
         <div className="mb-2.5 flex items-center gap-2.5 px-1">
           <span
-            className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[12px] font-extrabold text-[#14332A]"
+            className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[12px] font-extrabold text-[#3a2416]"
             style={{ background: 'linear-gradient(135deg,#E2C77E,#C9A93B)' }}
           >
             {profile ? initials(profile.full_name) : '-'}
           </span>
           <div className="min-w-0 flex-1">
             <div className="truncate text-[12.5px] font-bold">{profile?.full_name ?? '-'}</div>
-            <div className="truncate text-[10.5px] text-[#9FB3A6]">{profile?.role ?? ''}</div>
+            <div className="truncate text-[10.5px] text-[#b3a48c]">{profile?.role ?? ''}</div>
           </div>
         </div>
 

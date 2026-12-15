@@ -244,7 +244,7 @@ export default function UserModal({ open, onClose, editing, roles }: Props) {
                   type="checkbox"
                   checked={form.useCustomRole}
                   onChange={(e) => set({ useCustomRole: e.target.checked })}
-                  className="h-4 w-4 accent-[#16603F]"
+                  className="h-4 w-4 accent-[#6f4a2a]"
                 />
                 {t('Buat role baru (custom)')}
               </span>
@@ -269,7 +269,7 @@ export default function UserModal({ open, onClose, editing, roles }: Props) {
                         type="checkbox"
                         checked={form.modules.includes(m.key)}
                         onChange={() => toggleModule(m.key)}
-                        className="h-4 w-4 accent-[#16603F]"
+                        className="h-4 w-4 accent-[#6f4a2a]"
                       />
                       {m.label}
                     </label>

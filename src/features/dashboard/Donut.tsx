@@ -11,7 +11,7 @@ interface Props {
   segments: Segment[]
 }
 
-const PALETTE = ['#14432E', '#2E7D57', '#6BA588', '#C9A93B', '#E2C77E', '#9A7018', '#B79A5A', '#8A7B68']
+const PALETTE = ['#563a20', '#a9733e', '#c69a6a', '#C9A93B', '#E2C77E', '#9A7018', '#B79A5A', '#8A7B68']
 
 export function paletteColor(i: number) {
   return PALETTE[i % PALETTE.length]

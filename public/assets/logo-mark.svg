@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Cloche mark, no background. Green dome + gold knob ring + gold tray so it
-       reads clearly on a light surface. -->
-  <path d="M112 360 L112 288 C112 158 400 158 400 288 L400 360"
-        fill="none" stroke="#16603F" stroke-width="30"
-        stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="256" cy="130" r="28" fill="none" stroke="#C9A93B" stroke-width="18"/>
-  <line x1="140" y1="398" x2="372" y2="398" stroke="#C9A93B" stroke-width="26" stroke-linecap="round"/>
+  <!-- Bowl mark, no background. Coffee-brown strokes so it reads on a light surface. -->
+  <g fill="none" stroke="#4A3120" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M208 162 c -15 20 15 32 0 54"/>
+    <path d="M256 130 c -17 22 19 32 2 56 c -13 17 9 28 -2 44"/>
+    <path d="M304 170 c -13 18 13 28 0 48"/>
+    <path d="M150 330 C 160 276 352 276 362 330"/>
+    <path d="M116 330 L396 330"/>
+    <path d="M134 330 C 150 442 362 442 378 330"/>
+  </g>
 </svg>

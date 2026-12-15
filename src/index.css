@@ -86,7 +86,7 @@
   height: 40%;
   left: -16%;
   top: 0%;
-  background: radial-gradient(circle, rgba(46, 125, 87, 0.6), transparent 70%);
+  background: radial-gradient(circle, rgba(120, 82, 46, 0.55), transparent 70%);
   animation: cbAuroraA 24s ease-in-out infinite;
 }
 .sidebar-aurora .b2 {
@@ -102,7 +102,7 @@
   height: 44%;
   left: -12%;
   bottom: -8%;
-  background: radial-gradient(circle, rgba(31, 122, 77, 0.5), transparent 70%);
+  background: radial-gradient(circle, rgba(96, 62, 36, 0.5), transparent 70%);
   animation: cbAuroraC 34s ease-in-out infinite;
 }
 @keyframes cbAuroraA {
@@ -148,10 +148,10 @@
   inset: 0;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(6, 22, 14, 0.66), rgba(5, 16, 10, 0.9)),
+    linear-gradient(180deg, rgba(28, 18, 12, 0.66), rgba(22, 13, 8, 0.9)),
     url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80')
       center / cover no-repeat,
-    radial-gradient(120% 90% at 50% 0%, #14442f 0%, #0b2a1f 45%, #06140c 100%);
+    radial-gradient(120% 90% at 50% 0%, #4a3120 0%, #2a1a10 45%, #190f08 100%);
 }
 /* Drifting tech grid */
 .login-fx::before {
@@ -309,7 +309,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(130% 130% at 50% 26%, #1f5d40 0%, #10362a 52%, #091f16 100%);
+  background: radial-gradient(130% 130% at 50% 26%, #5a3a22 0%, #3a2416 52%, #22150d 100%);
 }
 .splash--leaving {
   animation: splashOut 0.72s cubic-bezier(0.7, 0, 0.84, 0) forwards;
@@ -357,7 +357,7 @@
   height: 52vmax;
   bottom: -18%;
   right: -14%;
-  background: radial-gradient(circle, rgba(46, 140, 95, 0.36), transparent 66%);
+  background: radial-gradient(circle, rgba(120, 82, 46, 0.34), transparent 66%);
   animation: splashOrbB 20s ease-in-out infinite;
 }
 @keyframes splashOrbA {

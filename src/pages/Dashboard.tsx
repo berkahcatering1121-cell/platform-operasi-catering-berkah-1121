@@ -422,8 +422,8 @@ export default function Dashboard() {
             <div className="mb-3 flex flex-wrap gap-4">
               {[
                 ['Pendapatan', '#C9A93B'],
-                ['Pembelian', '#6BA588'],
-                ['Laba Bersih', '#16603F'],
+                ['Pembelian', '#c69a6a'],
+                ['Laba Bersih', '#6f4a2a'],
               ].map(([label, color]) => (
                 <span key={label} className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink-body">
                   <span className="h-2.5 w-4 rounded-full" style={{ background: color }} />
@@ -435,8 +435,8 @@ export default function Dashboard() {
               labels={months.map((m) => monthsShort()[m.month_no - 1])}
               series={[
                 { label: 'Pendapatan', color: '#C9A93B', values: months.map((m) => m.pendapatan) },
-                { label: 'Pembelian', color: '#6BA588', values: months.map((m) => m.hpp) },
-                { label: 'Laba Bersih', color: '#16603F', values: months.map((m) => m.laba_bersih) },
+                { label: 'Pembelian', color: '#c69a6a', values: months.map((m) => m.hpp) },
+                { label: 'Laba Bersih', color: '#6f4a2a', values: months.map((m) => m.laba_bersih) },
               ]}
             />
           </Card>

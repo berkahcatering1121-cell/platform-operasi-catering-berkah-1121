@@ -39,11 +39,11 @@ export default function Login() {
       onSubmit={submit}
       className="w-full max-w-[380px] rounded-[18px] p-6"
       style={{
-        background: 'linear-gradient(150deg, rgba(20,55,40,0.72), rgba(9,30,20,0.82))',
+        background: 'linear-gradient(150deg, rgba(74,48,28,0.72), rgba(40,24,16,0.82))',
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
         border: '1px solid rgba(201,169,59,0.55)',
-        boxShadow: '0 24px 80px rgba(6,20,12,0.6)',
+        boxShadow: '0 24px 80px rgba(26,16,10,0.6)',
       }}
     >
       <h1 className="text-[22px] font-extrabold text-white">{t('Login')}</h1>
@@ -102,7 +102,7 @@ export default function Login() {
       <button
         type="submit"
         disabled={busy}
-        className="mt-5 h-12 w-full rounded-xl text-[15px] font-extrabold text-[#1A2A1F] transition-colors disabled:opacity-70"
+        className="mt-5 h-12 w-full rounded-xl text-[15px] font-extrabold text-[#2a1a10] transition-colors disabled:opacity-70"
         style={{ background: '#C9A93B', boxShadow: '0 6px 20px rgba(201,154,59,0.4)' }}
       >
         {busy ? t('Memproses…') : t('Masuk')}

@@ -5,7 +5,7 @@ import type { PnlMonth } from './api'
 import { ROWS, computeMetrics, scopeRevenue, verdict } from './model'
 
 // jsPDF standard fonts only cover WinAnsi, so avoid ≤ ≥ etc. in output.
-const GREEN: [number, number, number] = [16, 96, 63]
+const GREEN: [number, number, number] = [111, 74, 42]
 const INK: [number, number, number] = [40, 28, 21]
 const OKC: [number, number, number] = [31, 122, 77]
 const REDC: [number, number, number] = [179, 38, 30]
@@ -55,7 +55,7 @@ export async function exportPnlPdf({ months, year, scope, t, generatedAt }: Opts
   doc.setFillColor(...GREEN)
   doc.rect(0, 0, pageW, 24, 'F')
   try {
-    doc.addImage(await loadLogo('/assets/app-icon.png'), 'JPEG', M, 4, 16, 16)
+    doc.addImage(await loadLogo('/assets/app-icon-white.png'), 'JPEG', M, 4, 16, 16)
   } catch {
     /* logo optional */
   }

@@ -49,7 +49,7 @@ export default function LoopBgVideo({ src }: { src: string }) {
   }, [])
 
   const cls = 'absolute inset-0 h-full w-full object-cover transition-opacity ease-linear'
-  const base = { transitionDuration: `${FADE}s`, backgroundColor: '#10362A' }
+  const base = { transitionDuration: `${FADE}s`, backgroundColor: '#3a2416' }
 
   return (
     <>

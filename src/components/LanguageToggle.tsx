@@ -17,8 +17,8 @@ export default function LanguageToggle() {
         className="flex-1 rounded-[7px] py-1.5 text-[11px] font-extrabold uppercase tracking-[0.06em] transition-colors"
         style={
           active
-            ? { background: '#C9A93B', color: '#14332A' }
-            : { color: '#9FB3A6' }
+            ? { background: '#C9A93B', color: '#3a2416' }
+            : { color: '#b3a48c' }
         }
       >
         {label}

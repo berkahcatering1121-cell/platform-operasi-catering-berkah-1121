@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#14432E"/>
-  <!-- Cloche (outline style) enlarged to fill the icon -->
-  <!-- dome -->
-  <path d="M112 362 L112 288 C112 160 400 160 400 288 L400 362"
-        fill="none" stroke="#EDE6DB" stroke-width="26"
-        stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- knob ring -->
-  <circle cx="256" cy="132" r="27" fill="none" stroke="#C9A93B" stroke-width="16"/>
-  <!-- tray -->
-  <line x1="142" y1="394" x2="370" y2="394" stroke="#C9A93B" stroke-width="22" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="112" fill="#3A2416"/>
+  <g fill="none" stroke="#F2EAD9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <!-- steam -->
+    <path d="M208 162 c -15 20 15 32 0 54"/>
+    <path d="M256 130 c -17 22 19 32 2 56 c -13 17 9 28 -2 44"/>
+    <path d="M304 170 c -13 18 13 28 0 48"/>
+    <!-- rice mound + wide rim -->
+    <path d="M150 330 C 160 276 352 276 362 330"/>
+    <path d="M116 330 L396 330"/>
+    <!-- bowl -->
+    <path d="M134 330 C 150 442 362 442 378 330"/>
+  </g>
 </svg>
