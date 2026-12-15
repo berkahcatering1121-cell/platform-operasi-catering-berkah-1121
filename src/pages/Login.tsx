@@ -229,7 +229,7 @@ export default function Login() {
             <div>
               <div className="text-[16px] font-bold text-white">Fahmi Jufry</div>
               <div className="mt-[2px] text-[12px] font-medium text-gold/70">
-                {t('Pelanggan Catering Berkah 1121')}
+                {t('Manager Area J&T Express Indonesia')}
               </div>
             </div>
           </div>
