@@ -5,6 +5,7 @@ import { Field, InputLegend, SelectField } from '@/components/ui/Field'
 import { MarginBadge, marginNote } from '@/components/ui/Badge'
 import { formatRupiah, formatPercentInt } from '@/lib/format'
 import { SATUAN_OPTIONS, type IngredientDraft, type MarginHealth, type MenuCategory, type MenuItemView, type Satuan } from '@/lib/db'
+import { uploadPublicImage } from '@/lib/storage'
 import { fetchIngredients, useSaveMenuItem } from './api'
 
 interface Props {
@@ -43,6 +44,9 @@ export default function MenuEditorModal({ open, onClose, categories, item, defau
   const [price, setPrice] = useState('')
   const [rows, setRows] = useState<IngredientDraft[]>([])
   const [loadingRecipe, setLoadingRecipe] = useState(false)
+  const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const [uploadErr, setUploadErr] = useState<string | null>(null)
 
   // Reset / seed the form whenever the modal opens for a different target.
   useEffect(() => {
@@ -51,6 +55,8 @@ export default function MenuEditorModal({ open, onClose, categories, item, defau
     setDesc(item?.description ?? '')
     setPrice(item ? String(item.sell_price) : '')
     setCategoryId(item?.category_id ?? defaultCategoryId ?? categories[0]?.id ?? '')
+    setImageUrl(item?.image_url ?? null)
+    setUploadErr(null)
     setRows([])
     if (item) {
       setLoadingRecipe(true)
@@ -84,8 +90,22 @@ export default function MenuEditorModal({ open, onClose, categories, item, defau
   const addRow = () => setRows((rs) => [...rs, { name: '', qty: '1', unit: 'porsi', price: '' }])
   const removeRow = (i: number) => setRows((rs) => rs.filter((_, j) => j !== i))
 
+  const onPickImage = async (file: File | undefined) => {
+    if (!file) return
+    setUploadErr(null)
+    setUploading(true)
+    try {
+      const url = await uploadPublicImage('menu-images', 'menu', file)
+      setImageUrl(url)
+    } catch (e) {
+      setUploadErr(e instanceof Error ? e.message : 'Gagal mengunggah gambar.')
+    } finally {
+      setUploading(false)
+    }
+  }
+
   const submit = () => {
-    if (!name.trim() || !categoryId || save.isPending) return
+    if (!name.trim() || !categoryId || save.isPending || uploading) return
     save.mutate(
       {
         id: item?.id,
@@ -93,6 +113,7 @@ export default function MenuEditorModal({ open, onClose, categories, item, defau
         name,
         description: desc,
         sell_price: priceNum,
+        image_url: imageUrl,
         ingredients: rows,
       },
       { onSuccess: onClose },
@@ -111,7 +132,7 @@ export default function MenuEditorModal({ open, onClose, categories, item, defau
           <Button variant="secondary" onClick={onClose} disabled={save.isPending}>
             Batal
           </Button>
-          <Button onClick={submit} disabled={save.isPending || !name.trim() || !categoryId}>
+          <Button onClick={submit} disabled={save.isPending || uploading || !name.trim() || !categoryId}>
             {save.isPending ? 'Menyimpan…' : 'Simpan Menu'}
           </Button>
         </>
@@ -149,6 +170,44 @@ export default function MenuEditorModal({ open, onClose, categories, item, defau
           onChange={(e) => setName(e.target.value)}
           placeholder="Ketik Nama Sub-Menu"
         />
+
+        {/* Foto menu (tampil di halaman pemesanan pelanggan) */}
+        <div>
+          <div className="mb-1 text-[12px] font-semibold text-ink-body">
+            Foto Menu <span className="font-normal text-ink-faint">· tampil di halaman pesan pelanggan</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-field border border-app-border bg-app-panel">
+              {imageUrl ? (
+                <img src={imageUrl} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <img src="/assets/app-icon.png" alt="" width={34} height={34} className="opacity-25" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <label className="inline-flex cursor-pointer items-center rounded-btn border border-app-border bg-app-card px-3 py-2 text-[12px] font-bold text-brand hover:bg-app-panel">
+                {uploading ? 'Mengunggah…' : imageUrl ? 'Ganti Foto' : 'Unggah Foto'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  disabled={uploading}
+                  onChange={(e) => void onPickImage(e.target.files?.[0])}
+                />
+              </label>
+              {imageUrl && (
+                <button
+                  type="button"
+                  onClick={() => setImageUrl(null)}
+                  className="ml-2 text-[12px] font-semibold text-ink-muted hover:text-danger"
+                >
+                  Hapus
+                </button>
+              )}
+              {uploadErr && <p className="mt-1 text-[11px] text-danger">{uploadErr}</p>}
+            </div>
+          </div>
+        </div>
 
         <div>
           <div className="mb-1 text-[12px] font-semibold text-ink-body">Komposisi / Isi</div>

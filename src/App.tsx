@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from '@/auth/AuthProvider'
 import Splash from '@/components/Splash'
 import Login from '@/pages/Login'
@@ -7,10 +7,18 @@ import ChangePassword from '@/pages/ChangePassword'
 import AppShell from '@/components/layout/AppShell'
 import RequireModule from '@/routes/RequireModule'
 
+import { CartProvider } from '@/features/storefront/CartContext'
+import PublicLayout from '@/pages/public/PublicLayout'
+import Produk from '@/pages/public/Produk'
+import Pesan from '@/pages/public/Pesan'
+import Terms from '@/pages/public/Terms'
+import Privasi from '@/pages/public/Privasi'
+
 import Dashboard from '@/pages/Dashboard'
 import MasterData from '@/pages/MasterData'
 import Pembelian from '@/pages/Pembelian'
 import Penjualan from '@/pages/Penjualan'
+import Pesanan from '@/pages/Pesanan'
 import Gaji from '@/pages/Gaji'
 import Operasional from '@/pages/Operasional'
 import Hutang from '@/pages/Hutang'
@@ -21,34 +29,30 @@ import BankReconciliation from '@/pages/BankReconciliation'
 import PnL from '@/pages/PnL'
 import Pengguna from '@/pages/Pengguna'
 
-export default function App() {
+/** Staff login gate at /masuk. */
+function MasukGate() {
+  const { loading, session } = useAuth()
+  if (loading) return <Splash leaving={false} />
+  if (session) return <Navigate to="/" replace />
+  return <Login />
+}
+
+/** The authenticated internal app (everything that is not the public storefront). */
+function InternalApp() {
   const { loading, session, profile, landingPath, profileFailed, signOut } = useAuth()
+  const location = useLocation()
 
-  // Branded splash: show for ~2.2s, then fade out (matches prototype timing).
-  const [booting, setBooting] = useState(true)
-  const [splashLeaving, setSplashLeaving] = useState(false)
-  useEffect(() => {
-    const t1 = setTimeout(() => setSplashLeaving(true), 2200)
-    const t2 = setTimeout(() => setBooting(false), 2200 + 750)
-    return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
-    }
-  }, [])
+  if (loading) return <Splash leaving={false} />
 
-  useEffect(() => {
-    document.body.style.overflow = booting || !session ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [booting, session])
+  // Not logged in: bare "/" sends visitors to the public shop; any other
+  // internal path shows the staff login.
+  if (!session) {
+    if (location.pathname === '/') return <Navigate to="/toko" replace />
+    return <Login />
+  }
 
-  if (booting || loading) return <Splash leaving={splashLeaving} />
-  if (!session) return <Login />
   // Logged in but the profile is still loading - hold on the splash so we never
   // flash the "no module" screen before we actually know the user's permissions.
-  // If it genuinely failed (e.g. the phone's network can't reach the server),
-  // show a retry screen instead of hanging on the splash forever.
   if (!profile) {
     if (profileFailed) {
       return (
@@ -77,6 +81,7 @@ export default function App() {
     }
     return <Splash leaving={false} />
   }
+
   // First-login: force the user to replace their temporary password.
   if (profile.must_change_password) return <ChangePassword />
 
@@ -100,6 +105,7 @@ export default function App() {
         <Route path="/master" element={<RequireModule module="master"><MasterData /></RequireModule>} />
         <Route path="/pembelian" element={<RequireModule module="pembelian"><Pembelian /></RequireModule>} />
         <Route path="/penjualan" element={<RequireModule module="penjualan"><Penjualan /></RequireModule>} />
+        <Route path="/pesanan" element={<RequireModule module="pesanan"><Pesanan /></RequireModule>} />
         <Route path="/gaji" element={<RequireModule module="gaji"><Gaji /></RequireModule>} />
         <Route path="/operasional" element={<RequireModule module="operasional"><Operasional /></RequireModule>} />
         <Route path="/hutang" element={<RequireModule module="hutang"><Hutang /></RequireModule>} />
@@ -111,6 +117,54 @@ export default function App() {
         <Route path="/pengguna" element={<RequireModule module="pengguna"><Pengguna /></RequireModule>} />
         <Route path="*" element={<Navigate to={landingPath} replace />} />
       </Route>
+    </Routes>
+  )
+}
+
+export default function App() {
+  // Branded splash: show for ~2.2s, then fade out (matches prototype timing).
+  const [booting, setBooting] = useState(true)
+  const [splashLeaving, setSplashLeaving] = useState(false)
+  useEffect(() => {
+    const t1 = setTimeout(() => setSplashLeaving(true), 2200)
+    const t2 = setTimeout(() => setBooting(false), 2200 + 750)
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = booting ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [booting])
+
+  if (booting) return <Splash leaving={splashLeaving} />
+
+  return (
+    <Routes>
+      {/* Public customer-facing storefront (no login required) */}
+      <Route
+        path="/toko"
+        element={
+          <CartProvider>
+            <PublicLayout />
+          </CartProvider>
+        }
+      >
+        <Route index element={<Produk />} />
+        <Route path="pesan" element={<Pesan />} />
+        <Route path="ketentuan" element={<Terms />} />
+        <Route path="privasi" element={<Privasi />} />
+      </Route>
+
+      {/* Staff login */}
+      <Route path="/masuk" element={<MasukGate />} />
+
+      {/* Internal app (handles its own auth) */}
+      <Route path="/*" element={<InternalApp />} />
     </Routes>
   )
 }

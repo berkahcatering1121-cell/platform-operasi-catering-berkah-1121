@@ -7,6 +7,7 @@ export type ModuleKey =
   | 'master'
   | 'pembelian'
   | 'penjualan'
+  | 'pesanan'
   | 'gaji'
   | 'operasional'
   | 'hutang'
@@ -49,6 +50,8 @@ export const MODULES: ModuleDef[] = [
     icon: svg(<><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6" /><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /></>) },
   { key: 'penjualan', label: 'Penjualan', code: 'PJ', path: '/penjualan',
     icon: svg(<><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12.2V4a1 1 0 0 1 1-1h8.2a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.3" /></>) },
+  { key: 'pesanan', label: 'Pesanan Masuk', code: 'PS', path: '/pesanan',
+    icon: svg(<><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></>) },
   { key: 'gaji', label: 'Gaji Karyawan', code: 'GJ', path: '/gaji',
     icon: svg(<><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.6" /><path d="M6 9v6M18 9v6" /></>) },
   { key: 'operasional', label: 'Biaya Operasional', code: 'OP', path: '/operasional',
@@ -88,7 +91,7 @@ export const NAV: NavEntry[] = [
     id: 'ops',
     title: 'Operasional',
     icon: svg(<><path d="M3 12h4l2.5 7 4-15 2.5 8H21" /></>),
-    keys: ['pembelian', 'penjualan', 'petty', 'operasional'],
+    keys: ['pembelian', 'penjualan', 'pesanan', 'petty', 'operasional'],
   },
   {
     type: 'group',

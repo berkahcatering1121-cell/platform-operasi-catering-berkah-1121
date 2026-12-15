@@ -62,6 +62,7 @@ export interface MenuItemView {
   name: string
   description: string | null
   sell_price: number
+  image_url: string | null
   sort: number
   hpp: number
   ingredient_count: number

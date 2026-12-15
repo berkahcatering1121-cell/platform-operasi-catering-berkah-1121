@@ -198,7 +198,7 @@ export function useMenuItems() {
         await supabase
           .from('v_menu_items')
           .select(
-            'id, category_id, category_name, name, description, sell_price, sort, hpp, ingredient_count, margin, margin_health',
+            'id, category_id, category_name, name, description, sell_price, image_url, sort, hpp, ingredient_count, margin, margin_health',
           )
           .order('sort'),
       ),
@@ -222,6 +222,7 @@ export interface MenuItemSaveInput {
   name: string
   description: string
   sell_price: number
+  image_url?: string | null
   ingredients: IngredientDraft[]
 }
 
@@ -233,6 +234,8 @@ async function persistMenuItem(input: MenuItemSaveInput): Promise<void> {
     name: input.name.trim(),
     description: input.description.trim() || null,
     sell_price: input.sell_price,
+    // Only set image_url when provided so the bulk HPP importer never clears it.
+    ...(input.image_url !== undefined ? { image_url: input.image_url } : {}),
   }
   let itemId = input.id
   if (itemId) {

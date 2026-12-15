@@ -54,6 +54,49 @@ export async function uploadProof(prefix: string, file: File): Promise<string> {
   return path
 }
 
+/**
+ * Upload one image to a PUBLIC bucket and return its public URL.
+ * Used for menu photos (bucket "menu-images", written by staf/master).
+ */
+export async function uploadPublicImage(bucket: string, prefix: string, file: File): Promise<string> {
+  const data = await compressImage(file)
+  const isJpeg = data !== file
+  const ext = isJpeg ? 'jpg' : file.name.split('.').pop()?.toLowerCase() || 'bin'
+  const path = `${prefix}/${crypto.randomUUID()}.${ext}`
+  const { error } = await supabase.storage.from(bucket).upload(path, data, {
+    cacheControl: '3600',
+    upsert: false,
+    contentType: isJpeg ? 'image/jpeg' : file.type || undefined,
+  })
+  if (error) throw new Error(error.message)
+  const { data: pub } = supabase.storage.from(bucket).getPublicUrl(path)
+  return pub.publicUrl
+}
+
+/** Upload a transfer receipt to the (private) "order-proofs" bucket; returns its path. */
+export async function uploadOrderProof(file: File): Promise<string> {
+  const data = await compressImage(file)
+  const isJpeg = data !== file
+  const ext = isJpeg ? 'jpg' : file.name.split('.').pop()?.toLowerCase() || 'bin'
+  const path = `order/${crypto.randomUUID()}.${ext}`
+  const { error } = await supabase.storage.from('order-proofs').upload(path, data, {
+    cacheControl: '3600',
+    upsert: false,
+    contentType: isJpeg ? 'image/jpeg' : file.type || undefined,
+  })
+  if (error) throw new Error(error.message)
+  return path
+}
+
+/** Signed URL(s) for paths in a given private bucket. */
+export async function signedUrlsIn(bucket: string, paths: string[], expiresIn = 3600): Promise<string[]> {
+  if (!paths.length) return []
+  const { data, error } = await supabase.storage.from(bucket).createSignedUrls(paths, expiresIn)
+  if (error) throw new Error(error.message)
+  const map = new Map((data ?? []).map((d) => [d.path, d.signedUrl]))
+  return paths.map((p) => map.get(p) ?? '').filter(Boolean)
+}
+
 /** Signed URLs for a set of storage paths (bucket is private). */
 export async function signedUrls(paths: string[], expiresIn = 3600): Promise<string[]> {
   if (!paths.length) return []
