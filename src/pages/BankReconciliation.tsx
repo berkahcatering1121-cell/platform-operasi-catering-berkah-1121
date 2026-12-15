@@ -355,7 +355,7 @@ export default function BankReconciliation() {
             className="flex items-center gap-3 rounded-card border p-4"
             style={
               perubahan >= 0
-                ? { background: '#E9F6EE', borderColor: '#BFE3CE' }
+                ? { background: '#F3ECE1', borderColor: '#E5D5BE' }
                 : { background: '#FBECEB', borderColor: '#F5C6BD' }
             }
           >
@@ -400,7 +400,7 @@ export default function BankReconciliation() {
                 className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-field border p-3.5"
                 style={
                   bankSummary.closing - bankSummary.opening >= 0
-                    ? { background: '#E9F6EE', borderColor: '#BFE3CE' }
+                    ? { background: '#F3ECE1', borderColor: '#E5D5BE' }
                     : { background: '#FBECEB', borderColor: '#F5C6BD' }
                 }
               >
@@ -500,7 +500,7 @@ export default function BankReconciliation() {
               </div>
 
               {selisihAkhir != null && Math.abs(selisihAkhir) < 1 && unmatched.length === 0 && (
-                <div className="rounded-card border p-3 text-[12.5px] font-bold text-ok" style={{ background: '#E9F6EE', borderColor: '#BFE3CE' }}>
+                <div className="rounded-card border p-3 text-[12.5px] font-bold text-ok" style={{ background: '#F3ECE1', borderColor: '#E5D5BE' }}>
                   {t('Cocok. Saldo bank dan catatan sistem sudah sesuai.')}
                 </div>
               )}

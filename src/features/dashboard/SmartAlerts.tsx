@@ -6,7 +6,7 @@ import { useT } from '@/lib/i18n'
 const STYLE: Record<AlertLevel, { bg: string; border: string; dot: string; text: string }> = {
   danger: { bg: '#FBECEB', border: '#F5C6BD', dot: '#B3261E', text: '#8A1C16' },
   warn: { bg: '#FDF6E3', border: '#F0DCA0', dot: '#B7791F', text: '#7A5300' },
-  ok: { bg: '#E9F6EE', border: '#BFE3CE', dot: '#1F7A4D', text: '#1B5E3B' },
+  ok: { bg: '#F3ECE1', border: '#E5D5BE', dot: '#1F7A4D', text: '#1B5E3B' },
 }
 
 function Icon({ level }: { level: AlertLevel }) {

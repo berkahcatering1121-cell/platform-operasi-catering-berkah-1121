@@ -47,7 +47,7 @@ export default {
         master: { DEFAULT: '#1F7A4D', text: '#1F7A4D', bg: '#F4FBF7', border: '#BEE3CE' },
         auto: { text: '#241C15', bg: '#F2EFEA', border: '#E4DDD2' },
         // Status
-        ok: { text: '#1F7A4D', bg: '#E7F5EE', border: '#BEE3CE' },
+        ok: { text: '#6F4A2A', bg: '#F3ECE1', border: '#E5D5BE' },
         warn: { text: '#9A7018', bg: '#FBF3DC', border: '#EAD9A6' },
         danger: { text: '#B3261E', bg: '#FDE9E5', border: '#F5C6BD' },
       },

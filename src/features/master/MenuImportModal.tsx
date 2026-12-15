@@ -145,7 +145,7 @@ export default function MenuImportModal({ open, onClose, categories, existingIte
     >
       <div className="space-y-4">
         {done > 0 ? (
-          <div className="rounded-field border p-4 text-center" style={{ background: '#E9F6EE', borderColor: '#BFE3CE' }}>
+          <div className="rounded-field border p-4 text-center" style={{ background: '#F3ECE1', borderColor: '#E5D5BE' }}>
             <div className="text-[14px] font-extrabold text-ok">{done} {t('menu berhasil diimpor.')}</div>
             <div className="mt-0.5 text-[12px] text-ink-body">
               {t('HPP, resep ringkas, dan harga jual sudah diperbarui sesuai dokumen Excel.')}
