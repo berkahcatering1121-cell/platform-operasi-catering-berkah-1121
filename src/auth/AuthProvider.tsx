@@ -40,8 +40,8 @@ interface AuthContextValue {
   /** Signed in but has no staff profile = a customer (Google sign-in). */
   isCustomer: boolean
   signIn: (username: string, password: string) => Promise<{ error: string | null }>
-  /** Customer sign-up / sign-in with Google (Gmail). */
-  signInWithGoogle: () => Promise<{ error: string | null }>
+  /** Customer sign-up / sign-in with Google (Gmail). redirectPath = where to land after. */
+  signInWithGoogle: (redirectPath?: string) => Promise<{ error: string | null }>
   signOut: () => Promise<void>
   /** Re-fetch the current user's profile (e.g. after a forced password change). */
   refreshProfile: () => Promise<void>
@@ -220,11 +220,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: `Gagal masuk: ${error.message}` }
   }, [])
 
-  const signInWithGoogle = useCallback(async () => {
+  const signInWithGoogle = useCallback(async (redirectPath: string = '/') => {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: `${window.location.origin}/` },
+        options: { redirectTo: `${window.location.origin}${redirectPath}` },
       })
       if (error) return { error: error.message }
       return { error: null }
