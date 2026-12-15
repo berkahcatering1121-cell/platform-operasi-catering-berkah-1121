@@ -4,51 +4,85 @@ import { usePublicCatalog, type PublicMenuItem } from '@/features/storefront/api
 import { useCart } from '@/features/storefront/CartContext'
 import Marquee from './Marquee'
 
-function MenuImage({ item }: { item: PublicMenuItem }) {
+function FeatureImage({ item, accent }: { item: PublicMenuItem; accent: boolean }) {
   if (item.image_url) {
     return (
       <img
         src={item.image_url}
         alt={item.name}
         loading="lazy"
-        className="h-44 w-full object-cover"
+        className="h-full min-h-[230px] w-full object-cover md:min-h-[330px]"
       />
     )
   }
-  // Placeholder (foto menyusul) — bowl mark on a warm panel.
+  // Placeholder (foto menyusul) — bowl mark on a warm/espresso panel.
   return (
-    <div className="flex h-44 w-full items-center justify-center bg-app-panel">
-      <img src="/assets/app-icon.png" alt="" width={56} height={56} className="opacity-25" />
+    <div
+      className={`flex h-full min-h-[230px] w-full items-center justify-center md:min-h-[330px] ${accent ? '' : 'bg-app-panel'}`}
+      style={accent ? { background: 'linear-gradient(135deg,#3A2614,#241509)' } : undefined}
+    >
+      <img
+        src={accent ? '/assets/app-icon-white.png' : '/assets/app-icon.png'}
+        alt=""
+        width={76}
+        height={76}
+        className="opacity-25"
+      />
     </div>
   )
 }
 
-function Card({ item }: { item: PublicMenuItem }) {
+/** Editorial feature card: alternating image/text, some panels brand-colored. */
+function FeatureCard({ item, index, category }: { item: PublicMenuItem; index: number; category: string }) {
   const { add, lines } = useCart()
   const inCart = lines.find((l) => l.id === item.id)
+  const flip = index % 2 === 1 // alternate image side on desktop
+  const accent = index % 3 === 2 // every 3rd card gets a brand-colored text panel
+
   return (
-    <div className="flex flex-col overflow-hidden rounded-card border border-app-border bg-app-card shadow-card">
-      <MenuImage item={item} />
-      <div className="flex flex-1 flex-col p-4">
-        <div className="text-[14px] font-extrabold leading-snug text-ink">{item.name}</div>
+    <div className="grid overflow-hidden rounded-card border border-app-border shadow-card md:grid-cols-2">
+      <div className={flip ? 'md:order-2' : ''}>
+        <FeatureImage item={item} accent={accent} />
+      </div>
+      <div
+        className={`flex flex-col justify-center p-6 md:p-10 ${accent ? 'bg-brand text-white' : 'bg-app-card'} ${
+          flip ? 'md:order-1' : ''
+        }`}
+      >
+        <div className={`text-[11px] font-bold uppercase tracking-[0.2em] ${accent ? 'text-gold-pale' : 'text-gold-text'}`}>
+          {category}
+        </div>
+        <h3
+          className={`mt-2.5 font-brand text-[25px] font-semibold leading-[1.1] tracking-[-0.01em] md:text-[32px] ${
+            accent ? 'text-white' : 'text-ink'
+          }`}
+        >
+          {item.name}
+        </h3>
         {item.description && (
-          <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-ink-muted">{item.description}</p>
+          <p className={`mt-3 text-[13.5px] leading-relaxed ${accent ? 'text-white/80' : 'text-ink-muted'}`}>
+            {item.description}
+          </p>
         )}
-        <div className="mt-3 flex items-end justify-between gap-2 pt-1">
-          <div className="text-[15px] font-extrabold text-brand">{formatRupiah(item.sell_price)}</div>
+        <div className={`mt-5 text-[23px] font-extrabold ${accent ? 'text-white' : 'text-brand'}`}>
+          {formatRupiah(item.sell_price)}
+        </div>
+        <div className="mt-5">
           <button
             onClick={() => add({ id: item.id, name: item.name, price: item.sell_price })}
-            className="flex h-9 items-center gap-1.5 rounded-pill bg-brand px-3.5 text-[12.5px] font-extrabold text-white transition hover:bg-brand-dark"
+            className={`flex h-11 items-center gap-2 rounded-pill px-5 text-[14px] font-extrabold transition ${
+              accent ? 'bg-white text-brand hover:bg-gold-pale' : 'bg-brand text-white hover:bg-brand-dark'
+            }`}
           >
             {inCart ? (
               <>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m20 6-11 11-5-5" /></svg>
-                {inCart.qty}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m20 6-11 11-5-5" /></svg>
+                Di keranjang · {inCart.qty}
               </>
             ) : (
               <>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-                Tambah
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                Tambah ke Keranjang
               </>
             )}
           </button>
@@ -110,15 +144,16 @@ export default function Produk() {
           <div className="py-20 text-center text-[13px] text-ink-muted">Menu belum tersedia.</div>
         )}
         {categories?.map((cat) => (
-          <div key={cat.id} className="mb-12">
-            <div className="mb-5 flex items-center gap-3">
-              <h2 className="text-[20px] font-extrabold tracking-tight text-ink">{cat.name}</h2>
+          <div key={cat.id} className="mb-14">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="h-px w-8 bg-gold-text/50" />
+              <h2 className="font-brand text-[22px] font-semibold tracking-[-0.01em] text-ink md:text-[26px]">{cat.name}</h2>
               <div className="h-px flex-1 bg-app-border" />
               <span className="text-[12px] font-semibold text-ink-faint">{cat.items.length} menu</span>
             </div>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {cat.items.map((it) => (
-                <Card key={it.id} item={it} />
+            <div className="space-y-6 md:space-y-7">
+              {cat.items.map((it, i) => (
+                <FeatureCard key={it.id} item={it} index={i} category={cat.name} />
               ))}
             </div>
           </div>
