@@ -103,7 +103,6 @@ export default function Produk() {
         className="relative overflow-hidden"
         style={{ background: 'radial-gradient(130% 120% at 20% 10%, #4A3120 0%, #2E1D10 55%, #241509 100%)' }}
       >
-        <img src="/assets/app-icon-white.png" alt="" className="pointer-events-none absolute -bottom-16 -right-10 w-72 opacity-[0.06]" />
         <div className="mx-auto w-full max-w-content px-5 py-16 md:px-8 md:py-20">
           <div className="max-w-2xl">
             <span className="inline-block rounded-pill border border-gold/30 bg-gold/10 px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.18em] text-gold-pale">
