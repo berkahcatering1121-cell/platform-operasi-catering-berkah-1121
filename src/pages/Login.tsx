@@ -63,10 +63,10 @@ export default function Login() {
         <Link
           to="/toko"
           aria-label="Kembali ke halaman utama"
-          className="absolute left-6 top-6 flex items-center gap-2.5 rounded-field transition hover:opacity-80 sm:left-10 md:left-14 lg:left-20"
+          className="absolute left-6 top-6 flex items-center gap-3 rounded-field transition hover:opacity-80 sm:left-10 md:left-14 lg:left-20"
         >
-          <img src="/assets/app-icon.png" alt="" width={44} height={44} className="flex-none" />
-          <div className="font-brand text-[20px] font-semibold tracking-[-0.01em] text-ink">
+          <img src="/assets/app-icon.png" alt="" width={48} height={48} className="flex-none md:h-[54px] md:w-[54px]" />
+          <div className="font-brand text-[21px] font-semibold tracking-[-0.01em] text-ink md:text-[25px]">
             Catering Berkah <span className="text-gold-text">1121</span>
           </div>
         </Link>
