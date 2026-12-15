@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '@/auth/AuthProvider'
 import { useT } from '@/lib/i18n'
 import LanguageToggle from '@/components/LanguageToggle'
+import LegalModal, { type LegalDoc } from '@/components/LegalModal'
 
 /**
  * Login screen - elegant split layout:
@@ -18,6 +19,7 @@ export default function Login() {
   const [hint, setHint] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [legal, setLegal] = useState<LegalDoc | null>(null)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -130,9 +132,28 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="mt-10 text-[11.5px] leading-relaxed text-ink-faint">
-            {t('Platform Operasi')}
-          </p>
+          <div className="mt-9 space-y-2">
+            <p className="text-[11.5px] text-ink-faint">{t('Platform Operasi')}</p>
+            <p className="text-[11.5px] leading-relaxed text-ink-faint">
+              {t('Dengan masuk, Anda menyetujui')}{' '}
+              <button
+                type="button"
+                onClick={() => setLegal('terms')}
+                className="font-semibold text-ink-muted underline underline-offset-2 transition hover:text-brand"
+              >
+                {t('Ketentuan Layanan')}
+              </button>{' '}
+              {t('dan')}{' '}
+              <button
+                type="button"
+                onClick={() => setLegal('privacy')}
+                className="font-semibold text-ink-muted underline underline-offset-2 transition hover:text-brand"
+              >
+                {t('Kebijakan Privasi')}
+              </button>{' '}
+              Catering Berkah 1121.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -168,6 +189,8 @@ export default function Login() {
           </div>
         </div>
       </div>
+
+      <LegalModal doc={legal} onClose={() => setLegal(null)} />
     </div>
   )
 }
