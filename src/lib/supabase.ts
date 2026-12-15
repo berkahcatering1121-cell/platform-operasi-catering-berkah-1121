@@ -7,6 +7,8 @@ export const supabase = createClient(env.supabaseUrl, env.supabaseAnonKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: false,
+    // Needed so the Google OAuth redirect (customer sign-in) completes and the
+    // session is picked up from the URL. Harmless for the staff password flow.
+    detectSessionInUrl: true,
   },
 })

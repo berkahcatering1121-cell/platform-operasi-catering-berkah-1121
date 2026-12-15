@@ -40,6 +40,9 @@ export interface NewOrder {
   payment_method: PaymentMethod
   lines: CartLine[]
   proofFile?: File | null
+  /** Set when a logged-in customer places the order (links it to their account). */
+  customer_id?: string | null
+  customer_email?: string | null
 }
 
 function unwrap<T>({ data, error }: { data: T | null; error: { message: string } | null }): T {
@@ -108,25 +111,30 @@ export function useSubmitOrder() {
         qty: l.qty,
         subtotal: l.price * l.qty,
       }))
-      const row = unwrap(
-        await supabase
-          .from('orders')
-          .insert({
-            customer_name: input.customer_name.trim(),
-            customer_phone: input.customer_phone.trim(),
-            customer_address: input.customer_address?.trim() || null,
-            event_date: input.event_date || null,
-            delivery_time: input.delivery_time?.trim() || null,
-            items,
-            subtotal,
-            note: input.note?.trim() || null,
-            payment_method: input.payment_method,
-            payment_proof,
-          })
-          .select('id, code')
-          .single(),
-      ) as { id: string; code: string }
-      return row
+      const base = {
+        customer_name: input.customer_name.trim(),
+        customer_phone: input.customer_phone.trim(),
+        customer_address: input.customer_address?.trim() || null,
+        event_date: input.event_date || null,
+        delivery_time: input.delivery_time?.trim() || null,
+        items,
+        subtotal,
+        note: input.note?.trim() || null,
+        payment_method: input.payment_method,
+        payment_proof,
+      }
+      const withAccount = {
+        ...base,
+        customer_id: input.customer_id ?? null,
+        customer_email: input.customer_email ?? null,
+      }
+      // Try with account fields; if those columns don't exist yet (migration
+      // 0012 belum dijalankan), fall back to the base payload.
+      let res = await supabase.from('orders').insert(withAccount).select('id, code').single()
+      if (res.error) {
+        res = await supabase.from('orders').insert(base).select('id, code').single()
+      }
+      return unwrap(res) as { id: string; code: string }
     },
   })
 }

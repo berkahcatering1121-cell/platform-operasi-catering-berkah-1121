@@ -2,6 +2,19 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { BUSINESS } from '@/lib/business'
 import { useCart } from '@/features/storefront/CartContext'
+import { useAuth } from '@/auth/AuthProvider'
+
+/** Friendly display name for a signed-in user (Google metadata or email). */
+function displayName(user: { email?: string; user_metadata?: Record<string, unknown> } | undefined): string {
+  if (!user) return ''
+  const m = user.user_metadata ?? {}
+  return (
+    (m.full_name as string) ||
+    (m.name as string) ||
+    (user.email ? user.email.split('@')[0] : '') ||
+    'Akun'
+  )
+}
 
 const NAV = [
   { to: '/toko', label: 'Produk', end: true },
@@ -35,6 +48,8 @@ function CartButton({ onClick }: { onClick?: () => void }) {
 export default function PublicLayout() {
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
+  const { session, profile, isCustomer, signOut } = useAuth()
+  const name = displayName(session?.user)
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg font-sans">
@@ -71,12 +86,34 @@ export default function PublicLayout() {
 
           <div className="flex items-center gap-2.5">
             <CartButton />
-            <Link
-              to="/masuk"
-              className="hidden h-9 items-center rounded-pill bg-gold px-4 text-[13px] font-extrabold text-brand-deep transition hover:bg-gold-hover sm:flex"
-            >
-              Masuk Staf
-            </Link>
+            {session ? (
+              <div className="hidden items-center gap-2 sm:flex">
+                {profile && (
+                  <Link
+                    to="/"
+                    className="flex h-9 items-center rounded-pill border border-white/15 bg-white/5 px-3.5 text-[13px] font-bold text-white transition hover:bg-white/10"
+                  >
+                    Dashboard
+                  </Link>
+                )}
+                {isCustomer && (
+                  <span className="max-w-[140px] truncate text-[13px] font-semibold text-white/80">Hai, {name}</span>
+                )}
+                <button
+                  onClick={() => void signOut()}
+                  className="flex h-9 items-center rounded-pill bg-gold px-4 text-[13px] font-extrabold text-brand-deep transition hover:bg-gold-hover"
+                >
+                  Keluar
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/masuk"
+                className="hidden h-9 items-center rounded-pill bg-gold px-4 text-[13px] font-extrabold text-brand-deep transition hover:bg-gold-hover sm:flex"
+              >
+                Login
+              </Link>
+            )}
             {/* mobile hamburger */}
             <button
               onClick={() => setOpen((o) => !o)}
@@ -108,15 +145,40 @@ export default function PublicLayout() {
                 {n.label}
               </NavLink>
             ))}
-            <button
-              onClick={() => {
-                setOpen(false)
-                navigate('/masuk')
-              }}
-              className="mt-1 block w-full rounded-field bg-gold px-3 py-2.5 text-left text-[14px] font-extrabold text-brand-deep"
-            >
-              Masuk Staf
-            </button>
+            {session ? (
+              <>
+                {profile && (
+                  <button
+                    onClick={() => {
+                      setOpen(false)
+                      navigate('/')
+                    }}
+                    className="block w-full rounded-field px-3 py-2.5 text-left text-[14px] font-semibold text-white/80"
+                  >
+                    Dashboard
+                  </button>
+                )}
+                <button
+                  onClick={() => {
+                    setOpen(false)
+                    void signOut()
+                  }}
+                  className="mt-1 block w-full rounded-field bg-gold px-3 py-2.5 text-left text-[14px] font-extrabold text-brand-deep"
+                >
+                  Keluar{isCustomer && name ? ` (${name})` : ''}
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => {
+                  setOpen(false)
+                  navigate('/masuk')
+                }}
+                className="mt-1 block w-full rounded-field bg-gold px-3 py-2.5 text-left text-[14px] font-extrabold text-brand-deep"
+              >
+                Login
+              </button>
+            )}
           </div>
         )}
       </header>
@@ -162,7 +224,7 @@ export default function PublicLayout() {
                     WhatsApp
                   </a>
                   <Link to="/masuk" className="text-[13px] font-medium text-ink-body hover:text-brand">
-                    Masuk Staf
+                    Login
                   </Link>
                 </div>
               </div>

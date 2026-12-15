@@ -29,27 +29,32 @@ import BankReconciliation from '@/pages/BankReconciliation'
 import PnL from '@/pages/PnL'
 import Pengguna from '@/pages/Pengguna'
 
-/** Staff login gate at /masuk. */
+/** Login gate at /masuk (staff: ID+password, customer: Google). */
 function MasukGate() {
-  const { loading, session } = useAuth()
+  const { loading, session, isCustomer } = useAuth()
   if (loading) return <Splash leaving={false} />
-  if (session) return <Navigate to="/" replace />
+  if (session && isCustomer) return <Navigate to="/toko" replace />
+  if (session) return <Navigate to="/" replace /> // staff (or still resolving) -> internal
   return <Login />
 }
 
 /** The authenticated internal app (everything that is not the public storefront). */
 function InternalApp() {
-  const { loading, session, profile, landingPath, profileFailed, signOut } = useAuth()
+  const { loading, session, profile, isCustomer, landingPath, profileFailed, signOut } = useAuth()
   const location = useLocation()
 
   if (loading) return <Splash leaving={false} />
 
   // Not logged in: bare "/" sends visitors to the public shop; any other
-  // internal path shows the staff login.
+  // internal path shows the login.
   if (!session) {
     if (location.pathname === '/') return <Navigate to="/toko" replace />
     return <Login />
   }
+
+  // Customer (signed in with Google, no staff profile): never enters the
+  // internal app - send them to the storefront.
+  if (isCustomer) return <Navigate to="/toko" replace />
 
   // Logged in but the profile is still loading - hold on the splash so we never
   // flash the "no module" screen before we actually know the user's permissions.

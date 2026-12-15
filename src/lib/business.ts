@@ -12,6 +12,10 @@ export const BUSINESS = {
   // aktif, link pembayaran dikirim admin manual via WhatsApp setelah konfirmasi.
   onlinePaymentReady: false,
   paymentProvider: 'Xendit',
+
+  // Pelanggan wajib login (daftar) sebelum memesan. Set false untuk mengizinkan
+  // pemesanan tanpa akun (checkout sebagai tamu).
+  requireLoginToOrder: true,
 }
 
 /** Build a wa.me link with a prefilled message. */

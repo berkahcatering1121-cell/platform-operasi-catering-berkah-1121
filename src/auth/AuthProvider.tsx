@@ -37,7 +37,11 @@ interface AuthContextValue {
   landingPath: string | null
   /** True when the signed-in user's profile could not be loaded (e.g. network). */
   profileFailed: boolean
+  /** Signed in but has no staff profile = a customer (Google sign-in). */
+  isCustomer: boolean
   signIn: (username: string, password: string) => Promise<{ error: string | null }>
+  /** Customer sign-up / sign-in with Google (Gmail). */
+  signInWithGoogle: () => Promise<{ error: string | null }>
   signOut: () => Promise<void>
   /** Re-fetch the current user's profile (e.g. after a forced password change). */
   refreshProfile: () => Promise<void>
@@ -64,14 +68,23 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   })
 }
 
-async function loadProfile(userId: string): Promise<Profile | null> {
-  // Core fields only - these always exist, so the profile never fails to load.
+// A signed-in user is either a staff member (has a profiles row), a customer
+// (authenticated but no profiles row), or unknown because the query errored.
+type ProfileResult =
+  | { kind: 'staff'; profile: Profile }
+  | { kind: 'customer' }
+  | { kind: 'error' }
+
+async function loadProfile(userId: string): Promise<ProfileResult> {
+  // maybeSingle: 0 rows -> data null WITHOUT error (customer); a real failure
+  // (network/RLS) -> error (so we can show a retry instead of guessing).
   const { data, error } = await supabase
     .from('profiles')
     .select('id, username, full_name, role, modules, is_active')
     .eq('id', userId)
-    .single()
-  if (error || !data) return null
+    .maybeSingle()
+  if (error) return { kind: 'error' }
+  if (!data) return { kind: 'customer' }
 
   // `must_change_password` is a newer column. Read it defensively so the app
   // keeps working on databases where the migration hasn't been applied yet
@@ -98,11 +111,14 @@ async function loadProfile(userId: string): Promise<Profile | null> {
   }
 
   return {
-    ...data,
-    modules: (data.modules ?? []) as ModuleKey[],
-    must_change_password: mustChange,
-    can_settle: canSettleFlag,
-  } as Profile
+    kind: 'staff',
+    profile: {
+      ...data,
+      modules: (data.modules ?? []) as ModuleKey[],
+      must_change_password: mustChange,
+      can_settle: canSettleFlag,
+    } as Profile,
+  }
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -110,17 +126,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [profileFailed, setProfileFailed] = useState(false)
+  const [isCustomer, setIsCustomer] = useState(false)
 
   // Load the profile with a timeout. On failure, flag it so the UI can offer a
   // retry instead of holding on the splash forever.
   const loadProfileSafe = useCallback(async (userId: string) => {
     setProfileFailed(false)
     try {
-      const p = await withTimeout(loadProfile(userId), 12000)
-      setProfile(p)
-      setProfileFailed(p === null)
+      const r = await withTimeout(loadProfile(userId), 12000)
+      if (r.kind === 'staff') {
+        setProfile(r.profile)
+        setIsCustomer(false)
+        setProfileFailed(false)
+      } else if (r.kind === 'customer') {
+        setProfile(null)
+        setIsCustomer(true)
+        setProfileFailed(false)
+      } else {
+        setProfile(null)
+        setIsCustomer(false)
+        setProfileFailed(true)
+      }
     } catch {
       setProfile(null)
+      setIsCustomer(false)
       setProfileFailed(true)
     }
   }, [])
@@ -152,6 +181,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       else {
         setProfile(null)
         setProfileFailed(false)
+        setIsCustomer(false)
       }
     })
 
@@ -190,14 +220,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: `Gagal masuk: ${error.message}` }
   }, [])
 
+  const signInWithGoogle = useCallback(async () => {
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/toko` },
+      })
+      if (error) return { error: error.message }
+      return { error: null }
+    } catch {
+      return { error: 'Tidak dapat memulai login Google. Periksa koneksi internet Anda.' }
+    }
+  }, [])
+
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()
     setProfile(null)
+    setIsCustomer(false)
   }, [])
 
   const refreshProfile = useCallback(async () => {
     const { data } = await supabase.auth.getUser()
-    if (data.user) setProfile(await loadProfile(data.user.id))
+    if (!data.user) return
+    const r = await loadProfile(data.user.id)
+    if (r.kind === 'staff') {
+      setProfile(r.profile)
+      setIsCustomer(false)
+    } else if (r.kind === 'customer') {
+      setProfile(null)
+      setIsCustomer(true)
+    }
   }, [])
 
   const isSuperAdmin = profile?.role === 'Super Admin'
@@ -230,11 +282,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       canAccess,
       landingPath,
       profileFailed,
+      isCustomer,
       signIn,
+      signInWithGoogle,
       signOut,
       refreshProfile,
     }),
-    [loading, session, profile, isSuperAdmin, isAdminOrSuper, canSettle, canAccess, landingPath, profileFailed, signIn, signOut, refreshProfile],
+    [loading, session, profile, isSuperAdmin, isAdminOrSuper, canSettle, canAccess, landingPath, profileFailed, isCustomer, signIn, signInWithGoogle, signOut, refreshProfile],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
