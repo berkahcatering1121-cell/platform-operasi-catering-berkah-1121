@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#3A2416"/>
-  <g fill="none" stroke="#F2EAD9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-    <!-- steam -->
+  <!-- Bowl mark only, transparent background. -->
+  <g fill="none" stroke="#6F4A2A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
     <path d="M208 162 c -15 20 15 32 0 54"/>
     <path d="M256 130 c -17 22 19 32 2 56 c -13 17 9 28 -2 44"/>
     <path d="M304 170 c -13 18 13 28 0 48"/>
-    <!-- rice mound + wide rim -->
     <path d="M150 330 C 160 276 352 276 362 330"/>
     <path d="M116 330 L396 330"/>
-    <!-- bowl -->
     <path d="M134 330 C 150 442 362 442 378 330"/>
   </g>
 </svg>
