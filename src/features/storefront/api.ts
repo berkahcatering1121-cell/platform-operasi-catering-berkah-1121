@@ -55,15 +55,27 @@ export function usePublicCatalog() {
     queryKey: ['storefront', 'catalog'],
     staleTime: 60_000,
     queryFn: async (): Promise<PublicCategory[]> => {
-      const [cats, items] = await Promise.all([
-        supabase.from('menu_categories').select('id, name, sort').order('sort'),
-        supabase
-          .from('menu_items')
-          .select('id, category_id, name, description, sell_price, image_url, sort')
-          .order('sort'),
-      ])
+      const cats = await supabase.from('menu_categories').select('id, name, sort').order('sort')
       const categories = unwrap(cats) as { id: string; name: string; sort: number }[]
-      const rows = unwrap(items) as PublicMenuItem[]
+
+      // Try with image_url; if the column doesn't exist yet (migration 0011 belum
+      // dijalankan), fall back so the menu still loads (foto tampil setelah migrasi).
+      let rawRows: Record<string, unknown>[]
+      const withImg = await supabase
+        .from('menu_items')
+        .select('id, category_id, name, description, sell_price, image_url, sort')
+        .order('sort')
+      if (withImg.error) {
+        rawRows = unwrap(
+          await supabase
+            .from('menu_items')
+            .select('id, category_id, name, description, sell_price, sort')
+            .order('sort'),
+        ) as Record<string, unknown>[]
+      } else {
+        rawRows = (withImg.data ?? []) as Record<string, unknown>[]
+      }
+      const rows = rawRows.map((r) => ({ ...(r as unknown as PublicMenuItem), image_url: (r.image_url as string | null) ?? null }))
       // Only show sellable items (harga jual > 0).
       const sellable = rows.filter((r) => Number(r.sell_price) > 0)
       return categories
