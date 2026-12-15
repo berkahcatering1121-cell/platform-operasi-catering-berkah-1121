@@ -15,10 +15,10 @@ function Row({ ariaHidden }: { ariaHidden?: boolean }) {
     <div className="flex shrink-0 items-center" aria-hidden={ariaHidden}>
       {WORDS.map((w, i) => (
         <span key={i} className="flex items-center">
-          <span className="px-6 font-brand text-[19px] font-semibold uppercase tracking-[0.015em] text-[#F4ECDD] md:px-9 md:text-[27px]">
+          <span className="px-7 font-brand text-[24px] font-semibold uppercase tracking-[0.015em] text-[#F4ECDD] md:px-11 md:text-[34px]">
             {w}
           </span>
-          <span className="text-[16px] text-gold-light md:text-[22px]">✦</span>
+          <span className="text-[22px] text-gold-light md:text-[30px]">✺</span>
         </span>
       ))}
     </div>
@@ -28,7 +28,7 @@ function Row({ ariaHidden }: { ariaHidden?: boolean }) {
 export default function Marquee() {
   return (
     <div
-      className="relative overflow-hidden border-y border-black/10 py-3 md:py-3.5"
+      className="relative overflow-hidden border-y border-black/10 py-4 md:py-5"
       style={{ background: '#6F4A2A' }}
       aria-label="Catering Berkah 1121: halal, berkah, higienis, segar"
     >
