@@ -71,11 +71,6 @@ export default function Sidebar({
           className="absolute -top-20 left-1/2 h-64 w-[160%] -translate-x-1/2"
           style={{ background: 'radial-gradient(55% 60% at 50% 0%, rgba(190,154,62,0.14), transparent 72%)' }}
         />
-        <img
-          src="/assets/app-icon-white.png"
-          alt=""
-          className="pointer-events-none absolute -bottom-12 -left-10 w-56 opacity-[0.045]"
-        />
       </div>
       {/* Brand header */}
       <div className="px-4 pt-4 pb-3">

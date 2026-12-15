@@ -161,12 +161,6 @@ export default function Login() {
         className="relative hidden flex-1 overflow-hidden md:flex"
         style={{ background: 'radial-gradient(135% 120% at 28% 18%, #4A3120 0%, #2E1D10 55%, #241509 100%)' }}
       >
-        {/* Faint bowl watermark */}
-        <img
-          src="/assets/app-icon-white.png"
-          alt=""
-          className="pointer-events-none absolute -bottom-20 -right-16 w-[480px] opacity-[0.05]"
-        />
         {/* Language toggle */}
         <div className="absolute right-6 top-6 z-10 w-[104px]">
           <LanguageToggle />
