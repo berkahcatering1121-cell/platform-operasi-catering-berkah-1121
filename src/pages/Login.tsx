@@ -132,8 +132,7 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-9 space-y-2">
-            <p className="text-[11.5px] text-ink-faint">{t('Platform Operasi')}</p>
+          <div className="mt-9">
             <p className="text-[11.5px] leading-relaxed text-ink-faint">
               {t('Dengan masuk, Anda menyetujui')}{' '}
               <button
