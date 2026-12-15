@@ -5,6 +5,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Figtree"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Brand wordmark - an elegant old-style serif (natural, classy).
+        brand: ['"Fraunces"', 'Georgia', 'Cambria', 'serif'],
       },
       colors: {
         brand: {

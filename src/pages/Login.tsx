@@ -65,8 +65,8 @@ export default function Login() {
           aria-label="Kembali ke halaman utama"
           className="absolute left-6 top-6 flex items-center gap-2.5 rounded-field transition hover:opacity-80 sm:left-10 md:left-14 lg:left-20"
         >
-          <img src="/assets/app-icon.png" alt="" width={42} height={42} className="flex-none" />
-          <div className="text-[16px] font-extrabold tracking-tight text-ink">
+          <img src="/assets/app-icon.png" alt="" width={44} height={44} className="flex-none" />
+          <div className="font-brand text-[20px] font-semibold tracking-[-0.01em] text-ink">
             Catering Berkah <span className="text-gold-text">1121</span>
           </div>
         </Link>
@@ -222,7 +222,7 @@ export default function Login() {
           <div className="mt-8 flex items-center gap-3">
             <img src="/assets/app-icon-white.png" alt="" width={48} height={48} className="opacity-90" />
             <div>
-              <div className="text-[14px] font-bold text-white">Catering Berkah 1121</div>
+              <div className="font-brand text-[17px] font-semibold text-white">Catering Berkah 1121</div>
               <div className="mt-[2px] text-[10.5px] font-bold uppercase tracking-[0.26em] text-gold/70">
                 For Your Every Moment
               </div>
