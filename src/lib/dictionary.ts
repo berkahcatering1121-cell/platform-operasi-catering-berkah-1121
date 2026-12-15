@@ -101,6 +101,9 @@ export const EN: Record<string, string> = {
   'Lanjutkan dengan Google': 'Continue with Google',
   'Mengalihkan…': 'Redirecting…',
   'Pelanggan baru? Daftar cukup dengan akun Google Anda.': 'New customer? Sign up with just your Google account.',
+  'Makanannya enak dan higienis, penyajiannya rapi, dan selalu tepat waktu. Acara keluarga kami jadi lebih berkesan.':
+    'The food is delicious and hygienic, neatly served, and always on time. It made our family event far more memorable.',
+  'Pelanggan Catering Berkah 1121': 'Catering Berkah 1121 customer',
   'Masakan penuh berkah, untuk setiap momen berharga.': 'Food made with blessing, for every meaningful moment.',
   'PLATFORM OPERASI': 'OPERATIONS PLATFORM',
   'Panduan': 'Guide',

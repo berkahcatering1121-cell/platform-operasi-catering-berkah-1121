@@ -216,15 +216,20 @@ export default function Login() {
 
         <div className="relative m-auto max-w-[480px] px-12">
           <div className="text-[96px] font-extrabold leading-[0.5] text-gold/70">“</div>
-          <p className="mt-3 text-[30px] font-extrabold leading-snug tracking-tight text-white">
-            {t('Masakan penuh berkah, untuk setiap momen berharga.')}
+          <p className="mt-3 text-[26px] font-extrabold leading-snug tracking-tight text-white md:text-[29px]">
+            {t('Makanannya enak dan higienis, penyajiannya rapi, dan selalu tepat waktu. Acara keluarga kami jadi lebih berkesan.')}
           </p>
           <div className="mt-8 flex items-center gap-3">
-            <img src="/assets/app-icon-white.png" alt="" width={48} height={48} className="opacity-90" />
+            <span
+              className="flex h-12 w-12 flex-none items-center justify-center rounded-full text-[15px] font-extrabold text-[#2e1d10]"
+              style={{ background: 'linear-gradient(135deg,#E2C77E,#C9A93B)' }}
+            >
+              FJ
+            </span>
             <div>
-              <div className="font-brand text-[17px] font-semibold text-white">Catering Berkah 1121</div>
-              <div className="mt-[2px] text-[10.5px] font-bold uppercase tracking-[0.26em] text-gold/70">
-                For Your Every Moment
+              <div className="text-[16px] font-bold text-white">Fahmi Jufry</div>
+              <div className="mt-[2px] text-[12px] font-medium text-gold/70">
+                {t('Pelanggan Catering Berkah 1121')}
               </div>
             </div>
           </div>
